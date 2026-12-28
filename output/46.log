@@ -1,0 +1,27 @@
+训练 1640 考试 1045
+L0 选 提升树 {'岭回归': 0.574, '提升树': 0.572}
+L1 选 提升树 {'岭回归': 0.326, '提升树': 0.324}
+L2 选 提升树 {'岭回归': 0.311, '提升树': 0.306}
+全部 {'n': 79947.0, 'L0': 0.895, 'L1': 0.944, 'L2': 0.952, 'd': 0.057, 'lo': 0.045, 'hi': 0.072, 'd1': 0.008, 'lo1': 0.002, 'hi1': 0.014}
+同队队友 {'n': 582.0, 'L0': 0.775, 'L1': 0.928, 'L2': 0.938, 'd': 0.163, 'lo': 0.101, 'hi': 0.231, 'd1': 0.01, 'lo1': -0.021, 'hi1': 0.043}
+跨位置 {'n': 52580.0, 'L0': 0.89, 'L1': 0.947, 'L2': 0.956, 'd': 0.066, 'lo': 0.052, 'hi': 0.081, 'd1': 0.009, 'lo1': 0.002, 'hi1': 0.016}
+名后卫对普通前锋 {'n': 5326.0, 'L0': 0.94, 'L1': 0.897, 'L2': 0.922, 'd': -0.018, 'lo': -0.044, 'hi': 0.009, 'd1': 0.025, 'lo1': 0.005, 'hi1': 0.047}
+位置组合 {'Defender-Defender': 0.936, 'Defender-Midfield': 0.946, 'Defender-Attack': 0.962, 'Midfield-Midfield': 0.947, 'Midfield-Attack': 0.963, 'Attack-Attack': 0.971}
+把握 预测/实际/对数 [(0.552, 0.55, 1943), (0.652, 0.646, 2223), (0.753, 0.749, 2911), (0.856, 0.852, 4944), (0.943, 0.946, 9268), (0.995, 0.997, 58658)] 平均偏差 0.004
+FIFPro 每年人数 {2005: 10, 2006: 10, 2007: 10, 2008: 10, 2009: 10, 2010: 10, 2011: 10, 2012: 10, 2013: 10, 2014: 10, 2015: 10, 2016: 10, 2017: 10, 2018: 10, 2019: 10, 2020: 10, 2021: 10, 2022: 10, 2023: 10, 2024: 10, 2025: 10, 2026: 10} 考试集入选 ['Dani Alves', 'Casemiro', 'Franck Ribéry', 'Thiago Silva', 'Robert Lewandowski', 'Eden Hazard', 'David Alaba', 'Virgil van Dijk', 'Joshua Kimmich', 'João Cancelo', 'Bernardo Silva', 'Trent Alexander-Arnold', 'Kylian Mbappé', 'Vinicius Junior', 'Achraf Hakimi', 'Erling Haaland', 'Alphonso Davies']
+FIFPro 入选对未入选 {'n': 5791.0, 'L0': 0.966, 'L1': 0.979, 'L2': 0.98, 'd': 0.014, 'lo': -0.002, 'hi': 0.033, 'd1': 0.001, 'lo1': -0.005, 'hi1': 0.008}
+FIFPro 非前锋 {'n': 3976.0, 'L0': 0.966, 'L1': 0.973, 'L2': 0.976, 'd': 0.01, 'lo': -0.012, 'hi': 0.036, 'd1': 0.003, 'lo1': -0.006, 'hi1': 0.012}
+梅西对C罗 {'s': {'L0': {'Cristiano Ronaldo': np.float64(17.897), 'Lionel Messi': np.float64(17.826)}, 'L1': {'Cristiano Ronaldo': np.float64(18.094), 'Lionel Messi': np.float64(18.27)}, 'L2': {'Cristiano Ronaldo': np.float64(18.177), 'Lionel Messi': np.float64(18.364)}}, 'p': 0.700668973244213}
+考试集最高分                          name  position     L2     ly
+502670  Khvicha Kvaratskhelia    Attack  18.69  18.76
+418560         Erling Haaland    Attack  18.63  19.11
+148455          Mohamed Salah    Attack  18.63  18.83
+342229          Kylian Mbappé    Attack  18.62  19.11
+241641         Bernardo Silva  Midfield  18.57  18.42
+406625       Lautaro Martínez    Attack  18.53  18.52
+708265        Bradley Barcola    Attack  18.53  18.06
+131789        Roberto Firmino    Attack  18.51  18.32
+132098             Harry Kane    Attack  18.51  18.83
+412363                Rodrygo    Attack  18.42  18.52
+371998        Vinicius Junior    Attack  18.42  19.11
+161056         Joshua Kimmich  Midfield  18.39  18.32

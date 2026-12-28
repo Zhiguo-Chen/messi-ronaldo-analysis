@@ -1,0 +1,8 @@
+"""C3、C5 临场赔率版：真实比分比赔率多跌的部分是不是各位置都有；带截距的 λ。不含三位主角"""
+import sys; POS=sys.argv[1].split(','); src=open('src/135_calibration.py').read().split("R=[]\nfor j,p in enumerate(cand):")[0]; src=src[:src.index("mt=Z0[Z0.season.isin(tr)]")]; exec(src); rng=np.random.default_rng(141)
+CM=CM.merge(pd.read_pickle('data/c_cm_close.pkl')[['game_id','cid','y_clo']].drop_duplicates(['game_id','cid']).astype({'cid':int}),on=['game_id','cid'],how='left'); CM['y_ms']=CM.y_clo; CM=CM.dropna(subset=['y_ms']).copy()
+mt=Z0[Z0.season.isin(tr)].groupby('tm').tmin.sum().reindex(PID).fillna(0).values; c0=PID[np.isin(GV,POS)&~np.isin(PID,FOC)&(mt>=5000)]; c0=c0 if len(c0)<=700 else rng.choice(c0,700,replace=False); d=pd.concat([x for x in (rows(p,tr,VAL) for p in c0) if len(x)]); d=d[d.k.isin(['首发','已知'])]; G=[d.p,d.s,d.c]; S=(d.k=='首发')*1.; S=S-S.groupby(G).transform('mean'); q=pd.DataFrame(dict(p=d.p.values,ss=(S**2).values,**{y:(S*(d[y]-d.groupby(['p','s','c'])[y].transform('mean')).fillna(0)).values for y in('ms','gd','a')})).groupby('p').sum(); q=q[q.ss>=2]; v={y:(q[y]/q.ss).values for y in('ms','gd','a')}; w=q.ss.values; n=len(q); B=rng.integers(0,n,(3000,n)); M=lambda x,i:(w[i]*x[i]).sum(-1)/w[i].sum(-1); al=np.arange(n)
+f=lambda F:(round(float(F(al)),3),np.percentile(F(B),[2.5,97.5]).round(3).tolist())
+def lam(i):
+    X=v['ms'][i]-v['a'][i]; Y=v['gd'][i]-v['a'][i]; W=w[i]; mx=(W*X).sum(-1,keepdims=True)/W.sum(-1,keepdims=True); my=(W*Y).sum(-1,keepdims=True)/W.sum(-1,keepdims=True); return (W*(X-mx)*(Y-my)).sum(-1)/(W*(X-mx)**2).sum(-1)
+print(POS,'球员',n,'缺阵场次',int((d.k=='已知').sum()),'跌幅 真实',f(lambda i:M(v['gd'],i)),'赔率',f(lambda i:M(v['ms'],i)),'模型',f(lambda i:M(v['a'],i)),'带截距 λ',f(lam),flush=True)

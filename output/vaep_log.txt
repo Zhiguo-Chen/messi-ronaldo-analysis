@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "src/24_vaep.py", line 26, in <module>
+    for k in (0,1): te=fo==k; a.loc[te,'v']=value(a[te].reset_index(drop=True),F[te].reset_index(drop=True),M[2*k],M[2*k+1]); print('折',k,'AUC 进球',roc_auc_score(sc[te],M[2*k].predict_proba(F[te])[:,1]).round(3),'丢球',roc_auc_score(co[te],M[2*k+1].predict_proba(F[te])[:,1]).round(3))
+                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'float' object has no attribute 'round'

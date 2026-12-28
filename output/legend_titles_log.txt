@@ -1,0 +1,123 @@
+提前1/5/10/17季预测的残差 [0.75, 0.84, 0.87, 0.88]
+圣保罗州联赛 解析赛季 29 缺 []
+积分第一 vs 官方冠军不一致: {1947: ('Palmeiras', 'Sociedade Esportiva Palmeiras'), 1950: ('Palmeiras', 'Sociedade Esportiva Palmeiras'), 1951: ('Corinthians', 'Sport Club Corinthians Paulista'), 1952: ('Corinthians', 'Sport Club Corinthians Paulista'), 1954: ('Corinthians', 'Sport Club Corinthians Paulista'), 1957: ('Corinthians', 'São Paulo Futebol Clube'), 1959: ('Santos', 'Sociedade Esportiva Palmeiras'), 1963: ('Palmeiras', 'Sociedade Esportiva Palmeiras'), 1966: ('Palmeiras', 'Sociedade Esportiva Palmeiras'), 1967: ('São Paulo', 'Santos Futebol Clube'), 1972: ('Palmeiras', 'Sociedade Esportiva Palmeiras'), 1974: ('Palmeiras', 'Sociedade Esportiva Palmeiras')}
+--- 同季对比（赛季前概率）
+1986 {'Juventus': 0.435, 'AC Milan': 0.037, 'Inter': 0.072, 'SSC Napoli': 0.081, 'AS Roma': 0.187}
+1989 {'Juventus': 0.139, 'AC Milan': 0.137, 'Inter': 0.372, 'SSC Napoli': 0.198, 'AS Roma': 0.052}
+--- 安慰剂窗口
+     who                 club   arr   n     p1   W  windows   mean  share
+0   马拉多纳         FC Barcelona  1982   2  0.187   0      713  0.365  1.000
+1   马拉多纳           SSC Napoli  1984   7  0.019   2     1589  0.162  0.034
+2   克鲁伊夫             AFC Ajax  1964   9  0.132   6      756  1.033  0.019
+3   克鲁伊夫         FC Barcelona  1973   5  0.275   1      622  1.333  0.648
+4   克鲁伊夫             AFC Ajax  1981   2  0.286   2      650  0.585  0.120
+5   克鲁伊夫            Feyenoord  1983   1  0.205   1      684  0.211  0.211
+6   贝肯鲍尔       Bayern Munchen  1965  12  0.001   4     2326  0.088  0.003
+7   贝肯鲍尔         Hamburger SV  1980   2  0.231   1      690  0.474  0.387
+8    齐达内            AS Cannes  1989   3  0.008   0     2013  0.028  1.000
+9    齐达内   Girondins Bordeaux  1992   4  0.017   0     1660  0.078  1.000
+10   齐达内             Juventus  1996   5  0.218   2      637  0.992  0.278
+11   齐达内          Real Madrid  2001   5  0.358   1      523  1.587  0.727
+12  罗纳尔多        PSV Eindhoven  1994   2  0.234   0      684  0.475  1.000
+13  罗纳尔多         FC Barcelona  1996   1  0.302   0      639  0.330  1.000
+14  罗纳尔多                Inter  1997   5  0.138   0      779  0.660  1.000
+15  罗纳尔多          Real Madrid  2002   4  0.227   1      666  0.877  0.521
+16  罗纳尔多             AC Milan  2007   1  0.186   0      728  0.185  1.000
+17    梅西         FC Barcelona  2004  17  0.178  10      593  2.403  0.013
+18    梅西  Paris Saint-Germain  2021   2  0.494   2      340  0.856  0.212
+19    C罗    Manchester United  2003   6  0.420   3      410  2.078  0.378
+20    C罗          Real Madrid  2009   9  0.326   2      525  2.503  0.592
+21    C罗             Juventus  2018   3  0.385   2      496  1.062  0.343
+22    C罗    Manchester United  2021   1  0.125   0      844  0.132  1.000
+23    贝利               Santos  1957  18  0.288  10      519  3.963  0.071
+补全后每季欧冠场次 {2014: 215, 2015: 217, 2016: 125, 2017: 125, 2018: 125, 2019: 119, 2020: 125, 2021: 125, 2022: 125}
+2016 起的新名字 ['Atalanta BC', 'Athlitiki Enosi Konstantinoupoleos', 'Basaksehir FK', 'Beşiktaş Jimnastik Kulübü', 'Club Brugge KV', 'Eintracht Frankfurt', 'FC Midtjylland', 'FC Sheriff Tiraspol', 'FK Krasnodar', 'FK Rostov', 'Ferencvárosi TC', 'Feyenoord Rotterdam', 'Fußballclub Red Bull Salzburg', 'Legia Warszawa', 'Leicester City', 'Qarabağ FK', 'RB Leipzig', 'Rangers FC', 'Red Star Belgrade', 'SK Slavia Prague', 'Società Sportiva Lazio S.p.A.', 'Stade Rennais FC', 'TSG 1899 Hoffenheim', 'Villarreal CF', 'Футбольный клуб "Локомотив" Москва']
+1990/91 冠军在库中的名字 ['Crvena Zvezda']
+欧冠 -logL/回归系数/K/β [173.641   1.     24.      1.307]  均匀猜测 -logL 223.0
+欧冠校准
+               pred    act     n
+b                               
+(-1.0, 0.02]  0.009  0.007  1299
+(0.02, 0.05]  0.030  0.031   391
+(0.05, 0.1]   0.069  0.108   166
+(0.1, 0.2]    0.141  0.157   115
+(0.2, 1.0]    0.284  0.170    47
+皇马赛季前 {2009: 0.025, 2010: 0.041, 2011: 0.08, 2012: 0.164, 2013: 0.124, 2014: 0.295, 2015: 0.235, 2016: 0.249, 2017: 0.33}
+冠军不在名单 []
+大赛 β/100Elo, 东道主 [1.08 1.23] n 50
+     who comp     s     p0
+0     贝利  世界杯  1958  0.101
+1     贝利  世界杯  1962  0.266
+3     贝利  世界杯  1970  0.150
+5   马拉多纳  世界杯  1986  0.032
+14  贝肯鲍尔  世界杯  1974  0.579
+15  贝肯鲍尔   洲际  1972  0.573
+17   齐达内  世界杯  1998  0.199
+21   齐达内   洲际  2000  0.225
+24  罗纳尔多  世界杯  2002  0.032
+26  罗纳尔多   洲际  1997  0.723
+27  罗纳尔多   洲际  1999  0.616
+32    梅西  世界杯  2022  0.181
+39    梅西   洲际  2021  0.040
+40    梅西   洲际  2024  0.474
+50    C罗   洲际  2016  0.045
+     who               club     s     p0     p1
+5   克鲁伊夫           AFC Ajax  1970  0.023  0.070
+6   克鲁伊夫           AFC Ajax  1971  0.013  0.077
+7   克鲁伊夫           AFC Ajax  1972  0.014  0.177
+12  贝肯鲍尔      Bayern Munich  1973  0.013  0.030
+13  贝肯鲍尔      Bayern Munich  1974  0.020  0.084
+14  贝肯鲍尔      Bayern Munich  1975  0.019  0.119
+20   齐达内        Real Madrid  2001  0.110  0.110
+31    梅西          Barcelona  2005  0.161  0.116
+34    梅西          Barcelona  2008  0.130  0.221
+36    梅西          Barcelona  2010  0.128  0.226
+40    梅西          Barcelona  2014  0.074  0.111
+53    C罗  Manchester United  2007  0.092  0.054
+59    C罗        Real Madrid  2013  0.026  0.124
+61    C罗        Real Madrid  2015  0.019  0.235
+62    C罗        Real Madrid  2016  0.019  0.249
+63    C罗        Real Madrid  2017  0.017  0.330
+            n   W   exp   bits
+who  comp                     
+C罗   世界杯    6   0  0.19   0.00
+     欧冠    19   5  1.14  26.05
+     洲际     6   1  0.40   4.49
+     联赛    19   7  5.20  12.72
+克鲁伊夫 世界杯    1   0  0.01   0.00
+     欧冠     8   3  0.39  17.84
+     洲际     1   0  0.34   0.00
+     联赛    17  10  3.34  24.23
+梅西   世界杯    6   1  0.54   2.47
+     欧冠    19   4  1.85  12.29
+     洲际     7   2  1.66   5.71
+     联赛    19  12  4.06  27.12
+罗纳尔多 世界杯    3   1  0.45   4.96
+     欧冠     5   0  0.75   0.00
+     洲际     2   2  1.34   1.17
+     联赛    13   1  2.46   2.14
+贝利   世界杯    4   3  0.64   7.95
+     联赛    18  10  3.58  23.75
+贝肯鲍尔 世界杯    3   1  0.76   0.79
+     欧冠     6   3  0.10  17.65
+     洲际     2   1  0.96   0.80
+     联赛    14   5  0.57  26.01
+马拉多纳 世界杯    4   1  0.16   4.96
+     欧冠     2   0  0.02   0.00
+     洲际     2   0  0.78   0.00
+     联赛     9   2  0.69   9.02
+齐达内  世界杯    3   1  0.49   2.33
+     欧冠     9   1  0.91   3.19
+     洲际     3   1  0.53   2.15
+     联赛    16   3  2.79   6.12
+世界杯前五平均 0.126 洲际前五平均 0.162
+         n     W     exp     bits     bpt       p      超预期
+who                                                       
+梅西    51.0  19.0  8.1086  47.5966  2.5051  0.0001  10.8914
+贝肯鲍尔  25.0  10.0  2.3907  45.2517  4.5252  0.0000   7.6093
+C罗    50.0  13.0  6.9326  43.2661  3.3282  0.0111   6.0674
+克鲁伊夫  27.0  13.0  4.0820  42.0605  3.2354  0.0000   8.9180
+贝利    22.0  13.0  4.2196  31.7019  2.4386  0.0000   8.7804
+马拉多纳  17.0   3.0  1.6540  13.9770  4.6590  0.1910   1.3460
+齐达内   31.0   6.0  4.7259  13.7881  2.2980  0.3287   1.2741
+罗纳尔多  23.0   4.0  4.9988   8.2681  2.0670  0.7898  -0.9988

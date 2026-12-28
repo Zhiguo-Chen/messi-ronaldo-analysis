@@ -1,0 +1,8 @@
+"""对照：2012/13 起联赛+欧冠，难度分别取 不加权 / 赔率(没有他) / 身价(剔除本人)。并核对页面所用的抽样"""
+import json,numpy as np,pandas as pd
+src=open('src/34_joint.py').read().split("WT={")[0]; exec(src); v=pd.DataFrame(json.load(open('output/value.json'))['rows']); v['who']=v.who.map({'梅西':'messi','C罗':'ronaldo'}); V={(a,c_,int(y)):p for a,c_,y,p in zip(v.who,v.c,v.s,v.p)}
+k=np.array([(a,g,y) in V for a,g,y in K]); T=S[k].copy(); vb=np.array([V[a,g,y] for (a,g,y),q in zip(K,k) if q]); f=fac[k]; Bk=B[k]; m_=(T.who=='messi').values; mu=rng.normal(.214,.03,N); df=rng.normal(d0,dse,N); D=np.where(m_[:,None],mu+df/2,mu-df/2); s=D*f[:,None]; po=np.exp(np.minimum(Bk[:,[0]]*s**2+Bk[:,[1]]*s+Bk[:,[2]],0)); n=T.n.values; print('赛季-赛事数',T.groupby('who').size().to_dict()); out={}
+for nm,b in(('不加权',np.ones_like(s)),('赔率,没有他',-np.log2(po)),('身价,剔除本人',np.broadcast_to(-np.log2(vb)[:,None],s.shape))):
+    b=b/((b*n[:,None]).sum(0)/n.sum()); q=(T.u.values[:,None]*D+rng.uniform(.1,.4,N)[None]*T.c.values[:,None])*b; a,c_=q[m_].sum(0),q[~m_].sum(0); out[nm]=[float(a.mean()),float(c_.mean()),float((a>c_).mean())]; print(nm,np.round(out[nm],3))
+T['odds']=po.mean(1); T['val']=vb; T['club']=[cl_of.get((a,y),'') for a,y in zip(T.who,T.y)]; print(T.groupby(['who','cg','club'])[['odds','val']].mean().round(3)); json.dump(out,open('output/joint_value.json','w'),ensure_ascii=False)
+json.dump([[int(a!='messi'),CP.index(g),int(y),round(float(u),5),round(float(c0),5),int(nn),round(float(fc),4),*[round(float(x),4) for x in b0]] for (a,g,y),u,c0,nn,fc,b0 in zip(K,U if 'U' in dir() else S.u.values,S.c.values,S.n.values,fac,B)],open('output/joint_rows.json','w'))

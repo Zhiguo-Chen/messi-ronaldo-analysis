@@ -1,0 +1,13 @@
+"""F1 复核：2014/15 起联赛，逐脚算“换个人也能完成的部分扣掉之后”的净值。射门者 = 进球 − (RF−KEEP)·xG，每一脚都算；传球者 = KEEP·xG，每次造出的射门都算；点球 = 罚进 − .78，每次主罚都算。对照旧页面只算进了的球（.75/.08/.22）"""
+import os,json,numpy as np,pandas as pd; from scipy.stats import poisson; OUT=os.environ.get('AUD','data/audit'); v=json.load(open('output/var.json')); P=v['params']; KEEP,RF,PB=P['KEEP'],P['RF'],P['PB']; REM=np.array(v['rem']); K=np.arange(11); print('KEEP',round(KEEP,3),'RF',round(RF,3),'PB',round(PB,3))
+NL=pd.concat([pd.read_pickle(f'{OUT}/nl_{i}.pkl') for i in range(3)]); L=pd.read_pickle('data/lev_league.pkl').merge(NL,on=['league','club','season','date']); LX={(x.club,x.date.normalize()):x for x in L.itertuples()}
+s=pd.read_pickle('data/shots.pkl'); s=s[s.result!='OwnGoal']; g=pd.read_csv('data/raw/tm/games.csv.gz',usecols=['game_id','home_club_id','away_club_id','date'],parse_dates=['date']).set_index('game_id'); T={131:'Barcelona',418:'Real Madrid',985:'Man United',506:'Juventus',583:'Paris SG'}; ev=pd.read_pickle('data/events.pkl'); ev=ev[ev.type=='Goals']; EG={k:list(zip(q.minute,q.club_id)) for k,q in ev[ev.game_id.isin(s.game_id)].groupby('game_id')}
+def EV(V,d,a,b): J=np.outer(poisson.pmf(K,max(a,1e-9)),poisson.pmf(K,max(b,1e-9))); return float((J*V[np.clip(d+K[:,None]-K[None],-6,6)+6]).sum())
+R=[]
+for w,nm in(('messi','Lionel Messi'),('ronaldo','Cristiano Ronaldo')):
+    for x in s[(s.player==nm)|(s.player_assisted==nm)].itertuples():
+        G=g.loc[x.game_id]; cid=int(G.home_club_id if x.h_a=='h' else G.away_club_id); cl=T.get(cid); z=next((LX[(cl,G.date.normalize()+pd.Timedelta(days=o))] for o in(0,1,-1) if (cl,G.date.normalize()+pd.Timedelta(days=o)) in LX),None)
+        if z is None: continue
+        t=min(float(x.minute),90); d=sum(1 if c==cid else -1 for m,c in EG.get(x.game_id,[]) if m<t); r=REM[int(t)]; Vv=np.r_[[z.nl]*6,z.nd,[z.nw]*6]; R.append((w,x.season,'shot' if x.player==nm else 'pass',x.situation=='Penalty',x.xG,int(x.result=='Goal'),EV(Vv,d+1,z.lf*r,z.la*r)-EV(Vv,d,z.lf*r,z.la*r)))
+R=pd.DataFrame(R,columns='w season role pen x g dp'.split()); np_=~R.pen; sh=(R.role=='shot'); R['old']=np.select([R.pen&sh,sh,~sh],[.22*R.g,.75*R.g,.08*R.g])*R.dp; R['new']=np.select([R.pen&sh,sh,~sh&np_],[R.g-PB,R.g-(RF-KEEP)*R.x,KEEP*R.x],0.)*R.dp; R['gross']=R.g*R.dp
+print(R.groupby('w')[['gross','old','new']].sum().round(2).to_string()); print(R.groupby(['w','role','pen'])[['g','gross','old','new']].sum().round(2).to_string()); q=R[R.g==1].groupby(['w','role','pen']).gross.sum(); print('每记进球该折算的系数'); print((R.groupby(['w','role','pen']).new.sum()/q).round(3).to_string()); R.to_pickle(f'{OUT}/net_shots.pkl')

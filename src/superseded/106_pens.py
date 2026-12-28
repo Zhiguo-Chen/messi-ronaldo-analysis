@@ -1,0 +1,4 @@
+"""账本补查：罚丢的点球。按严格的一份功劳：点球命中率约 .78 属于造点的人，罚进记 +.22，罚丢记 −.78"""
+import numpy as np,pandas as pd,json; r=pd.read_pickle('data/ko_match.pkl'); x=pd.read_pickle('data/audit/ledger.pkl')['x']; CM={'La Liga':'联赛','Premier League':'联赛','Serie A':'联赛','Ligue 1':'联赛','Champs League':'欧冠','World Cup':'世界杯','UEFA Euros':'欧洲杯','Copa America':'美洲杯'}; out={}
+for w in('messi','ronaldo'):
+    c=pd.read_csv(f'data/career_{w}.csv',parse_dates=['date']); c['cp']=c.comp.map(CM); q=r[r.who==w][['date','avg','lev']].merge(c[['date','cp','goals','pens','pens_missed']],on='date',how='left').drop_duplicates('date'); p=x[(x.who==w)&(x.kind=='goal')&x.pen.astype(bool)]; sc,ms=int(q.pens.sum()),int(q.pens_missed.sum()); gs=float(p.g.sum()); miss=float((q.pens_missed*q.avg).sum()); out[w]=dict(罚进=sc,罚丢=ms,命中率=round(sc/(sc+ms),3),罚进推高=round(gs,2),罚丢按当场平均分量=round(miss,2),严格净值=round(.22*gs-.78*miss,2),只按22计=round(.22*gs,2)); print(w,out[w])

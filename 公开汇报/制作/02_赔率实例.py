@@ -1,0 +1,15 @@
+"""只读：把几场比赛的临场赔率一步步换成预期净胜球；换算缺阵前后的胜率；查同场还有谁缺阵。结果并入 数据.json"""
+import json,re,glob,numpy as np,pandas as pd; from scipy.stats import skellam; from scipy.optimize import minimize
+src=open('src/02_build_matches.py',encoding='utf8').read(); exec(src[src.index('import csv'):src.index('out=[]')]); P='公开汇报/制作/数据.json'; O=json.load(open(P))
+def step(o):
+    o=np.array(o,float); r=1/o; p=r/r.sum(); f=lambda v:(1-skellam.cdf(0,*np.exp(v))-p[0])**2+(skellam.cdf(-1,*np.exp(v))-p[2])**2; b=min((minimize(f,x0,method='Nelder-Mead',options=dict(xatol=1e-7,fatol=1e-12)) for x0 in([.4,0],[0,.4],[.8,-.5],[-.5,.8])),key=lambda z:z.fun).x; a=np.exp(b); return dict(赔率=o.tolist(),倒数=r.tolist(),抽水=float(r.sum()-1),概率=p.tolist(),预期进球=a.tolist(),净胜球=float(a[0]-a[1]))
+E_=[('messi','F1','2122','2022-02-19','Nantes','首发'),('messi','F1','2122','2022-04-20','Angers','缺阵'),('ronaldo','I1','1819','2019-02-10','Sassuolo','首发'),('ronaldo','I1','1819','2019-03-17','Genoa','缺阵')]; O['oddsex']=[]
+W={w:pd.read_pickle(f'data/wowy_{w}.pkl') for w in('messi','ronaldo')}; lu=pd.read_pickle('data/lineups.pkl'); ap=pd.read_csv('data/raw/tm/appearances.csv.gz',usecols=['game_id','player_id','player_name','player_club_id'])
+for w,l,s,d,h,k in E_:
+    f=[x for x in glob.glob('data/raw/fd/*.csv') if re.search(rf'{l}_{s}\.csv',x)][0]; q=rdcsv(f); q['dt']=pd.to_datetime(q.Date,dayfirst=True,format='mixed').dt.strftime('%Y-%m-%d'); r=q[(q.dt==d)&(q.HomeTeam.str.contains(h))].iloc[0]; clo=step([r.PSCH,r.PSCD,r.PSCA]); pre=step([r.PSH,r.PSD,r.PSA]); z=W[w][W[w].date.dt.strftime('%Y-%m-%d')==d].iloc[0]; gid=z.game_id; st=lu[(lu.game_id==gid)&(lu.type=='starting_lineup')&(lu.club_id==z.cid)].player_id.tolist(); nm=ap.drop_duplicates('player_id').set_index('player_id').player_name; O['oddsex'].append(dict(谁=w,日期=d,主队=str(r.HomeTeam),客队=str(r.AwayTeam),比分=f'{int(r.FTHG)}-{int(r.FTAG)}',状态=k,首发标记=int(z.s),对手强度=float(z.os),临场=clo,早期=pre,首发名单=[str(nm.get(i,i)) for i in st])); print(w,d,k,int(z.s),r.HomeTeam,r.AwayTeam,int(r.FTHG),int(r.FTAG),'os',round(z.os,2),json.dumps(clo),'早期净胜',round(pre['净胜球'],3)); print('   ',O['oddsex'][-1]['首发名单'])
+# 缺阵前后胜率：临场赔率跌幅（2012 年后整场没上），用他首发的 2012 年后比赛
+O['winprob']={}
+for w,dr in(('messi',O['closing']['messi|整场没上'][3]),('ronaldo',O['closing']['ronaldo|整场没上'][3])):
+    F=W[w]; F=F[(F.s==1)&(F.season>=2012)]; me=np.where(F.h==1,F.xh,F.xa); op=np.where(F.h==1,F.xa,F.xh); T,S=me+op,me-op; pr=lambda sh:[float(x.mean()) for x in((1-skellam.cdf(0,np.maximum((T+S-sh)/2,.05),np.maximum((T-S+sh)/2,.05))),skellam.pmf(0,np.maximum((T+S-sh)/2,.05),np.maximum((T-S+sh)/2,.05)),skellam.cdf(-1,np.maximum((T+S-sh)/2,.05),np.maximum((T-S+sh)/2,.05)))]; O['winprob'][w]=[dr,pr(0),pr(dr)]; a,b=pr(0),pr(dr); print(w,'跌幅',round(dr,3),np.round(a,3),np.round(b,3),'每场积分差',round(3*a[0]+a[1]-3*b[0]-b[1],3))
+R=pd.read_pickle('data/br_R.pkl'); O['size']=dict(片段=len(R),比赛=int(R.game_id.nunique()),分钟=float(R.mins.sum()),球员=len(np.load('data/br_pid.npy'))); print(O['size'])
+json.dump(O,open(P,'w'),ensure_ascii=False,default=float)

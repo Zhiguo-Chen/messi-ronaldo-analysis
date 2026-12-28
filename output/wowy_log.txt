@@ -1,0 +1,72 @@
+messi Barcelona team games 639 starts 464 / 464 sub 56 out 119
+messi Paris SG team games 73 starts 56 / 56 sub 2 out 15
+ronaldo Real Madrid team games 342 starts 284 / 284 sub 8 out 50
+ronaldo Man United team games 227 starts 157 / 157 sub 39 out 31
+ronaldo Man United team games 48 starts 31 / 31 sub 9 out 8
+ronaldo Juventus team games 115 starts 94 / 94 sub 4 out 17
+       who         spell    n  nstart  nout  raw_with  raw_wo  ppg_with  ppg_wo  opp_with  opp_wo   y_gd  y_gd_se   y_ms  y_ms_se  share_fs
+0    messi           ALL  712     520   192     1.838   1.109     2.373   2.052    -0.055  -0.120  0.673    0.156  0.218    0.028     0.877
+1    messi    Barcelona0  639     464   175     1.886   1.120     2.392   2.034    -0.056  -0.118  0.691    0.168  0.232    0.030     0.870
+2    messi     Paris SG0   73      56    17     1.446   1.000     2.214   2.235    -0.048  -0.140  0.622    0.475  0.191    0.076     0.946
+3  ronaldo           ALL  732     566   166     1.447   1.000     2.279   2.078    -0.052  -0.077  0.121    0.150  0.170    0.026     0.860
+4  ronaldo     Juventus0  115      94    21     1.064   0.571     2.298   1.714    -0.032  -0.175  0.483    0.386  0.261    0.091     0.926
+5  ronaldo   Man United0  227     157    70     1.185   1.000     2.236   2.100    -0.043  -0.056 -0.034    0.228  0.037    0.032     0.797
+6  ronaldo   Man United1   48      31    17    -0.065  -0.235     1.613   1.412    -0.087   0.302 -0.299    0.530  0.117    0.070     0.805
+7  ronaldo  Real Madrid0  342     284    58     1.884   1.517     2.370   2.379    -0.059  -0.178  0.239    0.253  0.250    0.044     0.921
+placebo players 2915
+
+y_gd: mean 0.028 sd 0.286 tau 0.081
+  Lionel Messi         n1=306 n0=70 b=0.551 se=0.240 pct=96.4 eb=0.079 ebpct=97.9
+  Cristiano Ronaldo    n1=282 n0=71 b=0.035 se=0.237 pct=51.8 eb=0.026 ebpct=52.0
+  Luka Modrić          n1=314 n0=180 b=0.043 se=0.156 pct=52.9 eb=0.029 ebpct=56.5
+  Toni Kroos           n1=297 n0=117 b=-0.422 se=0.185 pct=5.3 eb=-0.047 ebpct=0.4
+  Karim Benzema        n1=291 n0=89 b=0.327 se=0.207 pct=87.1 eb=0.065 ebpct=94.1
+  Sergio Ramos         n1=276 n0=125 b=-0.197 se=0.207 pct=20.0 eb=-0.004 ebpct=12.1
+  Luis Suárez          n1=257 n0=72 b=0.019 se=0.265 pct=48.8 eb=0.025 ebpct=48.6
+  Edin Dzeko           n1=247 n0=150 b=-0.229 se=0.194 pct=17.1 eb=-0.013 ebpct=6.9
+  Dani Alves           n1=149 n0=116 b=0.174 se=0.260 pct=71.0 eb=0.038 ebpct=70.9
+  Robert Lewandowski   n1=383 n0=75 b=-0.074 se=0.251 pct=34.1 eb=0.016 ebpct=34.1
+  Kylian Mbappé        n1=265 n0=121 b=0.395 se=0.218 pct=91.1 eb=0.070 ebpct=95.9
+  Erling Haaland       n1=186 n0=50 b=0.094 se=0.282 pct=60.1 eb=0.030 ebpct=58.9
+
+y_ms: mean 0.004 sd 0.049 tau 0.033
+  Lionel Messi         n1=306 n0=70 b=0.185 se=0.041 pct=99.7 eb=0.075 ebpct=99.8
+  Cristiano Ronaldo    n1=282 n0=71 b=0.208 se=0.044 pct=99.9 eb=0.077 ebpct=99.9
+  Luka Modrić          n1=314 n0=180 b=0.012 se=0.025 pct=58.6 eb=0.009 ebpct=60.4
+  Toni Kroos           n1=297 n0=117 b=0.047 se=0.029 pct=83.8 eb=0.028 ebpct=86.6
+  Karim Benzema        n1=291 n0=89 b=0.063 se=0.036 pct=91.0 eb=0.031 ebpct=89.9
+  Sergio Ramos         n1=276 n0=125 b=-0.001 se=0.029 pct=46.1 eb=0.001 ebpct=45.5
+  Luis Suárez          n1=257 n0=72 b=0.079 se=0.046 pct=94.6 eb=0.029 ebpct=88.1
+  Edin Dzeko           n1=247 n0=150 b=0.035 se=0.027 pct=75.9 eb=0.022 ebpct=80.2
+  Dani Alves           n1=149 n0=116 b=-0.001 se=0.042 pct=45.8 eb=0.002 ebpct=46.7
+  Robert Lewandowski   n1=383 n0=75 b=0.045 se=0.038 pct=83.0 eb=0.021 ebpct=79.0
+  Kylian Mbappé        n1=265 n0=121 b=0.207 se=0.037 pct=99.8 eb=0.095 ebpct=100.0
+  Erling Haaland       n1=186 n0=50 b=0.070 se=0.043 pct=92.7 eb=0.028 ebpct=87.0
+
+y_gd_rot: mean 0.075 sd 0.279 tau 0.040
+  Lionel Messi         n1=306 n0=70 b=0.498 se=0.239 pct=93.7 eb=0.083 ebpct=96.0
+  Cristiano Ronaldo    n1=282 n0=71 b=0.015 se=0.238 pct=39.8 eb=0.070 ebpct=38.8
+  Luka Modrić          n1=314 n0=180 b=0.046 se=0.157 pct=45.4 eb=0.070 ebpct=38.5
+  Toni Kroos           n1=297 n0=117 b=-0.498 se=0.191 pct=2.5 eb=0.048 ebpct=0.0
+  Karim Benzema        n1=291 n0=89 b=0.363 se=0.209 pct=86.2 eb=0.082 ebpct=94.4
+  Sergio Ramos         n1=276 n0=125 b=-0.197 se=0.207 pct=15.1 eb=0.062 ebpct=7.4
+  Luis Suárez          n1=257 n0=72 b=-0.093 se=0.260 pct=25.5 eb=0.068 ebpct=26.0
+  Edin Dzeko           n1=247 n0=150 b=-0.259 se=0.192 pct=10.8 eb=0.058 ebpct=2.3
+  Dani Alves           n1=149 n0=116 b=0.133 se=0.256 pct=59.0 eb=0.073 ebpct=60.0
+  Robert Lewandowski   n1=383 n0=75 b=-0.056 se=0.241 pct=29.9 eb=0.068 ebpct=28.2
+  Kylian Mbappé        n1=265 n0=121 b=0.385 se=0.217 pct=88.1 eb=0.082 ebpct=94.4
+  Erling Haaland       n1=186 n0=50 b=0.115 se=0.278 pct=56.1 eb=0.073 ebpct=55.7
+
+y_ms_rot: mean 0.009 sd 0.048 tau 0.032
+  Lionel Messi         n1=306 n0=70 b=0.177 se=0.037 pct=99.7 eb=0.080 ebpct=99.9
+  Cristiano Ronaldo    n1=282 n0=71 b=0.196 se=0.042 pct=99.8 eb=0.077 ebpct=99.8
+  Luka Modrić          n1=314 n0=180 b=0.006 se=0.024 pct=47.6 eb=0.007 ebpct=46.8
+  Toni Kroos           n1=297 n0=117 b=0.025 se=0.029 pct=65.0 eb=0.018 ebpct=66.9
+  Karim Benzema        n1=291 n0=89 b=0.056 se=0.036 pct=85.8 eb=0.029 ebpct=83.5
+  Sergio Ramos         n1=276 n0=125 b=-0.001 se=0.029 pct=41.6 eb=0.004 ebpct=40.3
+  Luis Suárez          n1=257 n0=72 b=0.057 se=0.038 pct=86.4 eb=0.028 ebpct=82.7
+  Edin Dzeko           n1=247 n0=150 b=0.032 se=0.027 pct=69.7 eb=0.022 ebpct=74.1
+  Dani Alves           n1=149 n0=116 b=-0.016 se=0.038 pct=28.0 eb=-0.001 ebpct=30.8
+  Robert Lewandowski   n1=383 n0=75 b=0.047 se=0.038 pct=81.3 eb=0.025 ebpct=77.6
+  Kylian Mbappé        n1=265 n0=121 b=0.204 se=0.036 pct=99.8 eb=0.095 ebpct=100.0
+  Erling Haaland       n1=186 n0=50 b=0.075 se=0.044 pct=92.3 eb=0.032 ebpct=86.5

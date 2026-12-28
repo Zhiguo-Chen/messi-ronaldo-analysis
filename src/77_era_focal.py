@@ -1,0 +1,18 @@
+"""甲段代入两人：三把尺子、三种“把握机会”算法、训练范围；砍字段试验"""
+import sys,json; sys.path.insert(0,'src'); from era_lib import *; from importlib import import_module; F2=import_module('75_era_fin2'); rng=np.random.default_rng(77); T1=[2008,2009,2010,2011]; tau=json.load(open('output/era_h5.json'))['tau']; D=F2.etab(); N_=200000
+def run(fs='T',lr=200,lb=3000,c=.58,win=T1,train=SEAS):
+    F=Fit(train,fs); o=F.solve(lr,lb); G=Fit(train,fs,nofoc=False); L=cho_factor(G.Grr+lr*np.eye(len(G.kp)),lower=True); r=np.zeros(len(PID)); r[G.kp]=cho_solve(L,G.br-G.GrF@o['f']); ks=[int(np.where(G.kp==j)[0][0]) if (G.kp==j).any() else None for j in fi]; js=[0,1]; En=np.zeros((len(G.kp),2)); En[[ks[0],ks[1]],[0,1]]=1; Vr=o['s2']*cho_solve(L,En)[[ks[0],ks[1]]]; Vb=o['s2']*cho_solve(o['cf'],np.eye(F.nz+1)[:,:F.nz])[:F.nz]; AZ={t:feats(t,win,fs,incl=True) for t in win}; W=np.array([[Z[(Z.i==fi[j])&(Z.s==t)].n.sum() for t in win] for j in js],float); per=np.array([[AZ[t][fi[j]]@o['beta']+r[fi[j]] for t in win] for j in js])*c; Zb=np.array([(W[j]/W[j].sum())@np.array([AZ[t][fi[j]] for t in win]) for j in js]); m=c*(Zb@o['beta']+r[[fi[0],fi[1]]]); V=c*c*(Zb@Vb@Zb.T+Vr); return dict(m=m,V=V,z=c*Zb@o['beta'],r=c*r[[fi[0],fi[1]]],per=per,W=W,all=c*(AZ[win[0]]@o['beta']+r),mn=G.mn)
+def fin(win=T1,k=8):
+    o=[]
+    for j in(0,1): q=D[(D.id==fi[j])&D.s.isin(win)]; f=(q.g.sum()+k)/(q.x.sum()+k)-1; v=q.x.sum()/q.n.sum(); o.append((f*v,np.sqrt((1+f)/(q.x.sum()+k))*v,q.g.sum()/q.x.sum(),v))
+    return np.array(o)
+def cmp(R,FI,cse=.17,miss=True,ff=1.):
+    cs=rng.normal(1,cse,N_); g=R['m'][None]*cs[:,None]+rng.multivariate_normal(np.zeros(2),R['V'],N_)+(rng.normal(size=(N_,2))*tau if miss else 0); h=(FI[:,0]+rng.normal(size=(N_,2))*FI[:,1])*ff; O={}
+    for n,q in(('造机会',g),('把握机会',h),('合计',g+h)): d=q[:,0]-q[:,1]; O[n]=[*map(float,q.mean(0)),float(d.mean()),float(d.std()),float((d>0).mean()),*map(float,np.percentile(d,[2.5,97.5]))]
+    return O
+if __name__=='__main__':
+    R=run(); FI=fin(); O={'main':cmp(R,FI)}; print('甲段 11 项：梅/罗/差/误差/把握/区间'); [print('  ',k,np.round(v,3)) for k,v in O['main'].items()]; print('   个人数据部分',np.round(R['z'],3),'看不见的部分',np.round(R['r'],3),'进球÷预期（按射门）',np.round(FI[:,2],2),'场均预期',np.round(FI[:,3],2)); el=np.where((R['mn']>=60)&(GV!='GK'))[0]; print('   名次（共',len(el),'人）',[int((R['all'][el]>R['m'][j]).sum()+1) for j in(0,1)])
+    O['noFin']=cmp(R,FI,ff=0)['合计']; O['fin42']=cmp(R,FI,ff=.42)['合计']; print('不加把握机会',np.round(O['noFin'],3)); print('按 0.42 折算',np.round(O['fin42'],3)); O['sens']={}
+    for nm,a in {'只用正负值':dict(fs='A',lr=400,lb=1000,c=.79),'只用进球助攻':dict(fs='B',lr=200,lb=10000,c=.59),'只用甲段比赛训练':dict(train=T1),'λr=100':dict(lr=100),'λr=400':dict(lr=400),'λb=300':dict(lb=300),'λb=10000':dict(lb=10000),'2009/10–2011/12 同在西甲':dict(win=[2009,2010,2011])}.items(): q=run(**a); f=fin(a.get('win',T1)); z=cmp(q,f); O['sens'][nm]=dict(chance=z['造机会'],total=z['合计']); print(f'{nm:18s} 造机会',np.round(z['造机会'][:5],3),'合计',np.round(z['合计'][:5],3))
+    # 砍字段：2014/15、2015/16，同一批比赛两种尺子
+    el,d,d11,b37=pd.read_pickle('data/era_h5.pkl'); q11=run(win=[2014,2015]); a37=json.load(open('output/bridge_focal.json'))['per']; g37=[np.average([x[1] for x in a37[n] if x[0] in(2014,2015)],weights=[x[2] for x in a37[n] if x[0] in(2014,2015)]) for n in('梅西','C罗')]; O['cut']=dict(d11=q11['m'].tolist(),d37=[float(x) for x in g37]); print('砍字段（造机会）11 项 梅/罗',np.round(q11['m'],3),'差',round(q11['m'][0]-q11['m'][1],3),'| 37 项',np.round(g37,3),'差',round(g37[0]-g37[1],3),'| 其他攻击手两尺子之差的标准差',round(tau,3)); O['per']=R['per'].tolist(); O['W']=R['W'].tolist(); O['V']=R['V'].tolist(); O['fin']=FI.tolist(); O['seasons']=T1; json.dump(O,open('output/era_focal.json','w'),ensure_ascii=False,default=float)

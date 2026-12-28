@@ -1,0 +1,42 @@
+训练 2339 上榜 37 考试 1570 上榜 38 [['Alan Hansen', 'DF', 91.0], ['Alan Shearer', 'FW', 64.0], ['Alfredo Di Stéfano', 'FW', 6.0], ['Bobby Moore', 'DF', 14.0], ['Carlos Valderrama', 'MF', 77.0], ['Claudio Caniggia', 'FW', 52.0], ['Daniel Passarella', 'DF', 66.0], ['David Beckham', 'MF', 49.0], ['Dennis Bergkamp', 'FW', 34.0], ['Diego Maradona', 'MF', 2.0], ['Edgar Davids', 'MF', 81.0], ['Enzo Francescoli', 'FW', 80.0], ['Eusébio', 'FW', 10.0], ['Frank Rijkaard', 'MF', 54.0], ['Gary Lineker', 'FW', 36.0], ['Giacinto Facchetti', 'DF', 90.0], ['Günter Netzer', 'MF', 75.0], ['Jürgen Klinsmann', 'FW', 33.0], ['Just Fontaine', 'FW', 45.0], ['Karl-Heinz Rummenigge', 'FW', 35.0], ['Lothar Matthäus', 'MF', 31.0], ['Marco van Basten', 'FW', 9.0], ['Mario Kempes', 'FW', 72.0], ['Matthias Sammer', 'MF', 91.0], ['Michael Laudrup', 'FW', 59.0], ['Paolo Maldini', 'DF', 21.0], ['Paolo Rossi', 'FW', 41.0], ['Paulo Roberto Falcão', 'MF', 83.0], ['Pelé', 'FW', 1.0], ['Preben Elkjær', 'FW', 98.0], ['Raymond Kopa', 'MF', 91.0], ['Roberto Baggio', 'FW', 16.0], ['Roberto Carlos', 'DF', 64.0], ['Romário', 'FW', 26.0], ['Ruud Gullit', 'MF', 29.0], ['Stanley Matthews', 'FW', 17.0], ['Tom Finney', 'FW', 50.0], ['Zico', 'MF', 18.0]]
+L0 C 0.003
+L1 C 1.0
+L2 C 1.0
+全部 {'n': 12461.0, 'L0': 0.866, 'L1': 0.929, 'L2': 0.923, 'd': 0.057, 'lo': 0.001, 'hi': 0.117, 'd1': -0.006, 'lo1': -0.035, 'hi1': 0.022}
+跨位置 {'n': 8477.0, 'L0': 0.868, 'L1': 0.936, 'L2': 0.92, 'd': 0.052, 'lo': -0.019, 'hi': 0.123, 'd1': -0.015, 'lo1': -0.05, 'hi1': 0.016}
+上榜后卫对其他前锋 {'n': 553.0, 'L0': 0.893, 'L1': 0.671, 'L2': 0.438, 'd': -0.456, 'lo': -0.636, 'hi': -0.251, 'd1': -0.233, 'lo1': -0.465, 'hi1': 0.042}
+同国家队 {'n': 387.0, 'L0': 0.77, 'L1': 0.889, 'L2': 0.886, 'd': 0.116, 'lo': 0.003, 'hi': 0.234, 'd1': -0.003, 'lo1': -0.073, 'hi1': 0.064}
+两人都上榜 {'n': 53.0, 'L0': 0.642, 'L1': 0.679, 'L2': 0.774, 'd': 0.132, 'lo': -0.207, 'hi': 0.455, 'd1': 0.094, 'lo1': -0.119, 'hi1': 0.29}
+组合 DF-DF {'n': 709.0, 'L0': 0.862, 'L1': 0.876, 'L2': 0.85, 'd': -0.011, 'lo': -0.102, 'hi': 0.092, 'd1': -0.025, 'lo1': -0.11, 'hi1': 0.067}
+组合 DF-MF {'n': 2162.0, 'L0': 0.873, 'L1': 0.935, 'L2': 0.922, 'd': 0.049, 'lo': -0.046, 'hi': 0.145, 'd1': -0.013, 'lo1': -0.062, 'hi1': 0.04}
+组合 DF-FW {'n': 3020.0, 'L0': 0.866, 'L1': 0.939, 'L2': 0.897, 'd': 0.031, 'lo': -0.09, 'hi': 0.136, 'd1': -0.043, 'lo1': -0.108, 'hi1': 0.004}
+组合 MF-MF {'n': 1355.0, 'L0': 0.851, 'L1': 0.914, 'L2': 0.929, 'd': 0.078, 'lo': -0.008, 'hi': 0.177, 'd1': 0.015, 'lo1': -0.023, 'hi1': 0.054}
+组合 MF-FW {'n': 3295.0, 'L0': 0.866, 'L1': 0.933, 'L2': 0.941, 'd': 0.075, 'lo': 0.013, 'hi': 0.142, 'd1': 0.008, 'lo1': -0.015, 'hi1': 0.032}
+组合 FW-FW {'n': 1920.0, 'L0': 0.87, 'L1': 0.929, 'L2': 0.958, 'd': 0.089, 'lo': 0.018, 'hi': 0.17, 'd1': 0.03, 'lo1': -0.011, 'hi1': 0.086}
+把握 [(0.548, 0.549, 470), (0.65, 0.657, 466), (0.752, 0.693, 553), (0.855, 0.804, 964), (0.943, 0.912, 1680), (0.995, 0.991, 8328)] 平均偏差 0.025
+贝肯鲍尔对穆勒 {'L0': 0.611, 'L1': 0.742, 'L2': 0.144} 重抽样训练集里前者更高的比例 0.03
+贝肯鲍尔(按后卫)对穆勒 {'L0': 0.611, 'L1': 0.178, 'L2': 0.001} 重抽样训练集里前者更高的比例 0.0
+梅西对C罗(历史卷模型外推) {'L0': 0.654, 'L1': 0.714, 'L2': 0.657} 重抽样训练集里前者更高的比例 0.82
+                   name pos  nwc   caps  cap  cs      elo  mat  won    g    gs
+1202  Cristiano Ronaldo  FW    5  191.0    1  15  1955.82   23   10  108  0.30
+2013  Franz Beckenbauer  MF    3   78.0    1   8  1866.69   19   15    5  0.04
+2155        Gerd Müller  FW    2   55.0    0   8  1902.36   13   11   39  0.45
+3868       Lionel Messi  FW    5  165.0    1  14  2020.22   28   17   57  0.20
+                       name         team pos    L2    rk
+2306        Lothar Matthäus      Germany  MF  3.28  31.0
+2958                   Pelé       Brazil  FW  2.78   1.0
+2066       Jürgen Klinsmann      Germany  FW  2.44  33.0
+3883                   Zico       Brazil  MF  1.85  18.0
+776          Diego Maradona    Argentina  MF  1.00   2.0
+991                 Eusébio     Portugal  FW  0.74  10.0
+3271                Romário       Brazil  FW  0.72  26.0
+3826       Wolfgang Overath      Germany  MF  0.67   NaN
+1501          Hossam Hassan        Egypt  FW  0.64   NaN
+3203         Roberto Baggio        Italy  FW  0.40  16.0
+259          Andreas Möller      Germany  MF  0.33   NaN
+3576          Thomas Häßler      Germany  MF  0.07   NaN
+2567        Michael Laudrup      Denmark  FW  0.03  59.0
+2100  Karl-Heinz Rummenigge      Germany  FW -0.32  35.0
+754         Dennis Bergkamp  Netherlands  FW -0.40  34.0
+漏掉的名将 [['Alan Hansen', 'DF', -7.93, 91.0], ['Giacinto Facchetti', 'DF', -6.76, 90.0], ['Daniel Passarella', 'DF', -6.03, 66.0], ['Edgar Davids', 'MF', -5.39, 81.0], ['Paolo Maldini', 'DF', -4.96, 21.0], ['David Beckham', 'MF', -4.67, 49.0], ['Stanley Matthews', 'FW', -4.58, 17.0], ['Bobby Moore', 'DF', -4.13, 14.0]]
+L2 系数 {'lcs': 0.36, 'elo': 0.75, 'mat': -0.73, 'won': 0.94, 'mm': 0.2, 'nwc': 0.13, 'lc': 0.84, 'age1': -0.01, 'age0': -0.35, 'age2': 0.37, 'cap': 0.1, 'p_DF': -0.58, 'p_MF': -0.11, 'p_FW': 0.72, 'z_lg': 0.14, 'z_lg_DF': -0.57, 'z_lg_MF': 0.6, 'z_lg_FW': 0.25, 'z_gs': 0.15, 'z_gs_DF': -0.08, 'z_gs_MF': 0.15, 'z_gs_FW': 0.2}

@@ -1,0 +1,7 @@
+"""把审查结果汇成页面数据 output/audit.json"""
+import sys,os,json; sys.path.insert(0,'src'); from bridge_lib import *; from scipy.stats import norm; OUT=os.environ.get('AUD','data/audit'); DST=os.environ.get('DST','output/audit.json'); full=pd.read_pickle(f'{OUT}/fit_full.pkl'); FN,FS=[np.asarray(v) for v in full['fin']]; NM=['梅西','C罗','内马尔']; O=dict(ability={},gap=[])
+o=full['主版本']; sd=np.sqrt(np.diag(o['V']))
+for j,n in enumerate(NM): O['ability'][n]=dict(造机会=[o['m'][j],sd[j]],把握机会=[FN[j],FS[j]],合计=[o['m'][j]+FN[j],float(np.hypot(sd[j],FS[j]))])
+for v,l in(('主版本','37 项全用'),('主成分','压成 15 个互不相关的成分'),('去高相关','相关 0.8 以上的只留一项，剩 24 项'),('七主题','合并成 7 个主题'),('五项','只用进球、助攻、射门、预期进球、预期助攻')): d,s,p,D,SD,P=full[v][0,1]; O['gap'].append([l,*map(float,(d,s,p,D,SD,P)),*map(float,full[v][0,2])])
+O['info']=dict(vif10=int((full['info']['vif']>10).sum()),eff=float(full['info']['ev'].sum()**2/(full['info']['ev']**2).sum()),pc=int(full['info']['k']),kept=len(full['info']['keep'])); O['title']=json.load(open(f'{OUT}/title_final.json')); O['ledger']=json.load(open(f'{OUT}/ledger_page.json')); m=pd.read_pickle(f'{OUT}/measures.pkl'); O['corr']=dict(names=list(m['C'].columns),C=m['C'].round(2).values.tolist(),n=m['n'],eff=float(m['eff'][0]))
+json.dump(O,open(DST,'w'),ensure_ascii=False,default=float); print(json.dumps(O['ability'],ensure_ascii=False)); [print(g[0],np.round(g[1:],3)) for g in O['gap']]; print(O['info'],os.path.getsize(DST))

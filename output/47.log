@@ -1,0 +1,30 @@
+行 10068 {1950: 278, 1954: 350, 1958: 352, 1962: 352, 1966: 351, 1970: 349, 1974: 352, 1978: 352, 1982: 526, 1986: 528, 1990: 530, 1994: 532, 1998: 705, 2002: 736, 2006: 736, 2010: 736, 2014: 736, 2018: 736, 2022: 831} 缺出场数 0.014
+榜单未在外场大名单中: 8 george best Northern Ireland
+榜单未在外场大名单中: 11 lev yashin Soviet Union
+榜单未在外场大名单中: 24 eric cantona France
+榜单未在外场大名单中: 32 gordon banks England
+榜单未在外场大名单中: 37 giuseppe meazza Italy
+榜单未在外场大名单中: 40 ian rush Wales
+榜单未在外场大名单中: 41 peter schmeichel Denmark
+榜单未在外场大名单中: 43 george weah Liberia
+榜单未在外场大名单中: 46 duncan edwards England
+榜单未在外场大名单中: 47 dino zoff Italy
+榜单未在外场大名单中: 55 jose luis chilavert Paraguay
+榜单未在外场大名单中: 60 andriy shevchenko Ukraine
+榜单未在外场大名单中: 61 david ginola France
+榜单未在外场大名单中: 68 dixie dean England
+榜单未在外场大名单中: 75 jose nasazzi Uruguay
+榜单未在外场大名单中: 79 ricardo zamora Spain
+榜单未在外场大名单中: 83 jim baxter Scotland
+榜单未在外场大名单中: 83 ryan giggs Wales
+榜单未在外场大名单中: 83 sepp maier Germany
+榜单未在外场大名单中: 87 pat jennings Northern Ireland
+榜单未在外场大名单中: 87 gyorgy sarosi Hungary
+榜单未在外场大名单中: 95 ladislao kubala Hungary/Spain
+榜单未在外场大名单中: 95 neville southall Wales
+外场球员 3911 上榜 77 {'FW': 43, 'MF': 27, 'DF': 7}
+                            key               name                  n       team pos      by  nwc    y0    y1  caps  cap  cs      elo  mat  won  mm   g   tg    gs    lg    lc   lcs  age1  age0    rk
+776    diego maradona|Argentina     Diego Maradona     diego maradona  Argentina  MF  1960.0    4  1982  1994  89.0    1   6  1803.12   23   12   7  15  117  0.12  2.77  4.50  1.79  34.0  22.0   2.0
+1136  franz beckenbauer|Germany  Franz Beckenbauer  franz beckenbauer    Germany  MF  1945.0    3  1966  1974  78.0    1   8  1866.69   19   15   7   5  110  0.04  1.79  4.37  2.08  29.0  21.0   4.0
+1224        gerd muller|Germany        Gerd Müller        gerd muller    Germany  FW  1945.0    2  1970  1974  55.0    0   8  1902.36   13   11   7  39   82  0.45  3.69  4.03  2.08  29.0  25.0  15.0
+2958                pele|Brazil               Pelé               pele     Brazil  FW  1940.0    4  1958  1970  81.0    0   7  1856.13   21   17   6  25  140  0.17  3.26  4.41  1.95  30.0  18.0   1.0

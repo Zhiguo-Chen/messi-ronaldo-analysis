@@ -1,0 +1,53 @@
+34 .546  -0.138
+               without   4.759  5.304  0.000 -0.927  -0.232
+          只算欧冠 none      0.676  0.983  0.000 -0.469  -0.147
+               with      0.776  1.123  0.000 -0.566  -0.128
+               without   0.755  1.095  0.000 -0.561  -0.124
+                            pw  po_赔率  po_合并  po_真实比分
+who     cg  club                                     
+messi   世界杯 国家队          0.081  0.057  0.060    0.028
+        欧冠  Barcelona    0.235  0.175  0.183    0.081
+            Paris SG     0.229  0.186  0.192    0.113
+        洲际  国家队          0.210  0.162  0.169    0.088
+        联赛  Barcelona    0.541  0.421  0.439    0.215
+            Paris SG     0.964  0.958  0.960    0.901
+ronaldo 世界杯 国家队          0.021  0.014  0.015    0.016
+        欧冠  Juventus     0.075  0.049  0.053    0.056
+            Man United   0.090  0.079  0.080    0.082
+            Real Madrid  0.287  0.212  0.222    0.233
+        洲际  国家队          0.049  0.037  0.039    0.040
+        联赛  Juventus     0.457  0.338  0.355    0.372
+            Man United   0.228  0.201  0.205    0.208
+            Real Madrid  0.432  0.298  0.316    0.335
+身价口径(剔除本人) 对照 没有他的开季概率: r 0.8
+                         p     pf     pw  po_合并
+who     club                                   
+messi   Barcelona    0.283  0.435  0.558  0.434
+        Paris SG     0.901  0.920  0.964  0.960
+ronaldo Juventus     0.378  0.470  0.457  0.355
+        Man United   0.158  0.175  0.042  0.028
+        Real Madrid  0.358  0.502  0.443  0.328
+随机权重梅西领先 0.62625
+
+35 缺 []
+赛季-赛事数 {'messi': 22, 'ronaldo': 20}
+不加权 [2.217 1.683 0.735]
+赔率,没有他 [1.651 1.929 0.403]
+身价,剔除本人 [2.309 1.648 0.769]
+                         odds    val
+who     cg club                     
+messi   欧冠 Barcelona    0.241  0.121
+           Paris SG     0.192  0.103
+        联赛 Barcelona    0.434  0.283
+           Paris SG     0.959  0.901
+ronaldo 欧冠 Juventus     0.053  0.025
+           Man United   0.049  0.092
+           Real Madrid  0.242  0.186
+        联赛 Juventus     0.355  0.378
+           Man United   0.029  0.158
+           Real Madrid  0.329  0.358
+
+页面行数据是否不变 True
+['A', 'C', 'T'] dict_keys(['rows', 'rho', 'lv', 'shape', 'p', 'w', 'share', 'sens', 'share_diff', 'dw', 'cl_g', 'seasons', 'top', 'all', 'pw'])
+['who', 'date', 'comp', 'stage', 'opp', 'gf', 'ga', 'mins', 'age', 'lf', 'la', 'p0', 'lev', 'A1', 'k', 'real', 'avg', 'exp', 'goals', 'ast', 'pens', 'season', 'shr', 'shape', 'A', 'ex', 'C', 'T', 'cg', 'y', 'bits', 'wd', 'club', 'u', 'c']
+复现旧单场值 最大差 0.0

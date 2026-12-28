@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>梅西与C罗的反事实分析</title>
+<meta name="claude:search" content="梅西和C罗谁更强，总审查版。能力上倾向梅西，每 90 分钟约多 0.15 个净胜球，隐去姓名的盲审算出 0.16，但还不能定论。进球和助攻对夺冠的贡献分不出高下：欧冠C罗更多，国家队大赛梅西更多。页面列出哪些地方重复计算、每一级怎么验证、独立审查查到什么、梅西对内马尔，以及每个选择对谁有利。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161c);--ink:light-dark(#14181f,#eef1f5);--mut:light-dark(#5a6372,#a3adba);--line:light-dark(#dde1e7,#2c343f);--soft:light-dark(#f2f4f7,#1a2029);--m:light-dark(#1b78c2,#3f97dd);--r:light-dark(#d03a2b,#e2574a);--n:light-dark(#8a93a1,#7c8796);--hero:light-dark(#14181f,#0b0e12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(32px,5vw,72px) max(5vw,16px)}section>*,header>*,footer>*{max-width:1120px;margin-inline:auto}
+header{background:var(--hero);color:#f4f6f9;color-scheme:dark;padding-bottom:clamp(24px,4vw,48px)}
+h1{font-weight:900;font-size:clamp(32px,5.4vw,52px);line-height:1.15;margin-block:0 14px;text-wrap:balance}
+h2{font-weight:900;font-size:clamp(24px,3.4vw,34px);line-height:1.25;margin-block:0 12px;text-wrap:balance}
+h3{font-weight:700;font-size:18px;margin:0 0 4px}
+p{margin-block:0 16px;max-width:42em}section>p,header>p{max-width:1120px}section>p>span,header>p>span{display:block;max-width:42em}
+.alt{background:var(--soft)}.mut{color:var(--mut)}small,.sm{font-size:14px}header .mut{color:#a9b3c0}
+b{font-weight:700}.num{font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-block:28px 8px}.facts div{border-top:2px solid #46505e;padding-top:10px}.facts strong{display:block;font-weight:900;font-size:clamp(26px,4vw,40px);line-height:1.2}.facts span{font-size:14px;color:#b8c1cd;display:block;line-height:1.5}
+@media(max-width:560px){.facts{grid-template-columns:1fr;gap:14px}}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin-block:0 12px}.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px}
+.tug{margin-top:26px}.tr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.6em;gap:4px 18px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.tr .t{position:relative;height:30px;background:linear-gradient(90deg,color-mix(in srgb,var(--r) 30%,transparent) 0 10%,color-mix(in srgb,var(--n) 14%,transparent) 10% 90%,color-mix(in srgb,var(--m) 30%,transparent) 90%);border-radius:4px}
+.tr .t:before{content:"";position:absolute;left:50%;inset-block:0;border-left:1px dashed var(--n)}
+.tr .t i{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--bg)}
+.tr small{display:block;color:var(--mut);line-height:1.4}.tr .v{text-align:end;font-weight:700}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);padding-inline-start:calc(15em*14/14 + 18px);padding-inline-end:calc(4.6em + 18px)}
+@media(max-width:640px){.tr{grid-template-columns:minmax(0,1fr) auto}.tr .t{grid-column:1/-1;grid-row:2}.ends{padding-inline:0}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+svg{display:block;width:100%;overflow:visible}svg text{font-family:inherit;font-size:13px;fill:var(--mut)}svg .k{fill:var(--ink);font-weight:700}.key .ln{display:inline-block;width:26px;height:8px;margin-inline-end:6px;vertical-align:2px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;margin-top:20px}@media(max-width:800px){.calc{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:500;margin-bottom:16px}label output{float:inline-end;font-weight:700}
+select,input[type=search]{width:100%;min-height:44px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--n);border-radius:6px;padding:6px 10px;margin-top:4px}
+input[type=range]{width:100%;height:32px;accent-color:var(--r);margin:0;display:block}
+:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.step{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}.step strong{font-size:22px;font-weight:900;text-align:end}.step small{grid-column:1/-1;color:var(--mut)}.step.sum{border-top:2px solid var(--ink)}.step.sum strong{font-size:34px;line-height:1.2}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 7.6em;gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.bar .b{height:12px;border-radius:0 4px 4px 0;margin-block:2px;min-width:2px}.bar .v{font-size:14px;text-align:end;line-height:1.35}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar .g{grid-column:1/-1;grid-row:2}}
+#val .bar{grid-template-columns:10em minmax(0,1fr) 4em}@media(max-width:560px){#val .bar{grid-template-columns:minmax(0,1fr) auto}}
+.big{display:flex;flex-wrap:wrap;gap:12px 48px;margin-block:8px 18px}.big div strong{font-size:38px;font-weight:900;line-height:1.1;display:block}
+.sp{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.4em;gap:18px;align-items:center;border-top:1px solid var(--line);padding:4px 0;font-size:15px}.sp .t{position:relative;height:34px}.sp .t:before{content:"";position:absolute;inset-block:0;left:var(--z);border-left:1px dashed var(--n)}.sp .t u{position:absolute;height:2px}.sp .t i{position:absolute;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-4px)}
+@media(max-width:640px){.sp{grid-template-columns:minmax(0,1fr) auto}.sp .t{grid-column:1/-1;grid-row:2}}
+.dv{display:grid;grid-template-columns:7em minmax(0,1fr) 3.4em;gap:12px;align-items:center;border-top:1px solid var(--line);padding:9px 0}.dv small{display:block;color:var(--mut);line-height:1.4}.dv b{text-align:end}.dv .g{position:relative;height:22px}.dv .g:before{content:"";position:absolute;left:50%;inset-block:-6px;border-left:1px solid var(--n)}.dv u{position:absolute;top:4px;height:14px}
+.ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:640px){.ctl{grid-template-columns:minmax(0,1fr)}.ctl label{margin-bottom:4px}}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:end;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-weight:500;color:var(--mut)}th:first-child,td:first-child{text-align:start}td i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:7px}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:6px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}button:hover{background:var(--ink);color:var(--bg)}
+ul{padding-inline-start:1.2em;margin-block:0 16px}li{margin-bottom:8px}a{color:inherit;text-underline-offset:3px}
+@media(max-width:560px){.era th,.era td{padding-inline:4px;font-size:13px}}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.5;padding:6px 10px;border-radius:5px;max-width:260px;opacity:0;z-index:9}
+.og table{table-layout:fixed}.og th,.og td{text-align:center;padding:6px 3px;white-space:normal;line-height:1.35}.og th:first-child,.og td:first-child{text-align:start;width:32%}.og td{border-bottom:2px solid var(--bg)}
+.gate td{white-space:normal}.gate th:nth-child(n+2),.gate td:nth-child(n+2){text-align:start}
+.rg{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.6em;gap:4px 18px;align-items:center;border-top:1px solid var(--line);padding:6px 0}.rg small{display:block;line-height:1.4}.rg .t{position:relative}.rg .t:before{content:"";position:absolute;inset-block:0;left:var(--z);border-left:1px dashed var(--n)}.rg .t u{position:absolute;height:3px;opacity:.55;border-radius:2px}.rg .t i{position:absolute;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--bg)}.rg .v{display:grid;line-height:18px;font-size:14px;text-align:end}.rg .v b{color:var(--ink);border-inline-end:3px solid var(--c);padding-inline-end:6px}
+header .rg{border-color:#3a434f}header .rg .v b{color:#f4f6f9}
+@media(max-width:640px){.rg{grid-template-columns:minmax(0,1fr) 3.6em}.rg .t{grid-column:1/-1;grid-row:2}}
+.dup td{min-width:9em}.dup td:nth-child(2){min-width:15em}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}summary:before{content:"＋"}details[open] summary:before{content:"－"}
+.ctl{margin-top:8px}.ctl input[type=range]{accent-color:var(--ink)}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0 2px 5.2em;min-width:0}.stack td:first-child{padding:0 0 2px;font-weight:700;font-size:16px}.stack td:nth-child(n+2)::before{content:attr(data-l);float:inline-start;width:4.9em;margin-inline-start:-5.2em;color:var(--mut)}#gap td:first-child{white-space:normal}}
+</style></head><body>
+<header>
+<h1 style="word-break:keep-all;overflow-wrap:anywhere">能力上倾向梅西，<wbr>实际贡献分不出高下</h1>
+<p><span>方法越加越多，所以做了一次总审查：规则先写死，我自查有没有重复计算，再请四个互不相干的 AI 审查：一个查全部代码和报告，一个只拿到隐去姓名的数据，另外两个只看结论、自己找证据。这一页按审查结果重写。</span></p>
+<p><span><b>能力：</b>倾向梅西，每 90 分钟大约比C罗多带来 0.15 个净胜球。模型原来偏自信，校准后把握是八到九成。博彩赔率给出的方向和幅度都接近：临场赔率显示，缺了梅西比缺了C罗，球队每场多损失 0.16 到 0.19 个净胜球。但最顶尖的球员没法用比赛验证，把握机会一关也没过，所以不下定论。</span></p>
+<p><span><b>贡献：</b>两人的进球和助攻把夺冠概率推高了多少，168 种记账方法里没有一种能分出高下。欧冠C罗更多，国家队大赛梅西更多。</span></p>
+<div class="key"><span><i style="background:var(--m)"></i>梅西</span><span><i style="background:var(--r)"></i>C罗</span><span>横线是 95% 区间（能力未校准）</span></div>
+<div id="lead"></div>
+</header>
+
+<section><h2>三个量，各答各的</h2>
+<p><span>以前的混乱在于把它们混着用。现在每个数字只回答一个问题，同一份信息在同一个数字里只进一次。来自同一批数据的两个数字，也不再当成两份证据。</span></p>
+<div class="scroll"><table class="gate stack"><thead><tr><th></th><th>回答什么</th><th>用什么算</th><th>不能说明</th></tr></thead><tbody>
+<tr><td><b>能力</b></td><td>他在场时，球队每 90 分钟多赢多少个净胜球</td><td>传球、带球、射门等 37 项数据，加上有他没他的表现</td><td>球队最后拿没拿冠军</td></tr>
+<tr><td><b>比赛分量</b><br><small class="mut">微观和宏观之间的桥梁</small></td><td>这一场多一个净胜球，夺冠概率提高多少</td><td>积分、剩余赛程、赔率</td><td>球员好坏。它只负责换算</td></tr>
+<tr><td><b>贡献</b></td><td>他实际的进球和助攻，把夺冠概率推高多少</td><td>每个进球当时的比分、时间和争冠形势</td><td>他的能力。盘带、防守和关键传球也没有算进去</td></tr></tbody></table></div>
+</section>
+
+<section class="alt"><h2>能力：倾向梅西，还不能定论</h2>
+<p class="sm mut">2014/15 赛季以后的联赛，每 90 分钟比五大联赛普通球员多带来的净胜球</p>
+<div class="key"><span><i style="background:var(--m)"></i>梅西</span><span><i style="background:var(--r)"></i>C罗</span><span><i style="background:var(--n)"></i>内马尔</span><span>横线是 95% 区间（未校准，实际更宽）</span></div>
+<div id="abi"></div>
+<p style="margin-top:18px"><span>传球、触球、射门各值多少，由其他球员的比赛决定，三人的比赛不参与定价。上面C罗是 29 岁以后，梅西是 27 岁以后。只比两人都有数据的 29 到 35 岁，模型的差距是 0.13，校准后把握 82% 到 86%；临场赔率的差距是 0.06 到 0.11，把握 76% 到 83%。所以这个年龄段也倾向梅西，但比全部赛季更弱。</span></p>
+<p><span>梅西的领先来自他在场上做了什么，不来自“他不在时球队更差”。单看有他没他的场面表现，结果反而把差距往回拉了 0.05。这一点已经算进上面的数字。</span></p>
+<h3 style="margin-top:28px">去掉重复的数据，差距会缩小，方向不变</h3>
+<p><span>37 项数据互相高度重叠，实际只相当于约 5 个独立维度。所以另用四种去重办法各算一遍。预测准度是对 2020/21 到 2024/25 赛季的相关系数，越高越好。</span></p>
+<div class="scroll"><table style="max-width:900px" class="era"><thead><tr><th>数据怎么处理</th><th>梅西<br>多出</th><th>模型自己<br>的把握</th><th>校准后<br>的把握</th><th>预测<br>准度</th></tr></thead><tbody id="gap"></tbody></table></div>
+<p style="margin-top:14px"><span>“相关 0.8 以上只留一项”的版本预测得一样准，差距却从 0.15 缩到 0.12，把握也最低。按事先写好的规则，必须公布整个范围，并把说法降为“倾向”。“校准后的把握”是外部审查之后加的：拿其他攻击手两两配对，看模型说有九成以上把握的，赔率是否同意。所有没首发的比赛（818 人），一致的有 75%，本该 79%，还在误差内；确定缺阵的比赛（585 人），69% 对 75%，超出误差，说明模型偏自信。把误差放大到两边对得上，要放大 1.55 到 1.8 倍。后来换成更准的临场赔率重查，前一种通过（86% 对 87%），后一种仍没通过（76% 对 83%）。所以把握不往上调。</span></p>
+<h3 style="margin-top:28px">另一把尺子：缺了他，赔率掉多少</h3>
+<p><span>赔率不直接给球员定价，只给比赛定价。把胜平负赔率去掉抽水，折成预期净胜球，再扣掉对手和主客场，比较同一赛季他首发和缺阵的场次，差额就是市场认为他值多少。它包含无球跑动、身体和阵容，不依赖我的模型。</span></p>
+<div class="scroll"><table style="max-width:860px" class="era"><thead><tr><th>缺了他，每场少多少净胜球</th><th>我的<br>模型</th><th>早期<br>赔率</th><th>临场<br>赔率</th></tr></thead><tbody>
+<tr><td>其他顶尖攻击手，确定缺阵</td><td>0.10</td><td>0.08</td><td>0.15</td></tr><tr><td>其他顶尖攻击手，所有没首发的比赛</td><td>0.10</td><td>0.05</td><td>0.11</td></tr><tr><td>梅西，2012 年以后，整场没上</td><td>0.22</td><td>0.39</td><td><b>0.49</b></td></tr><tr><td>C罗，2012 年以后，整场没上</td><td>0.07</td><td>0.27</td><td><b>0.31</b></td></tr><tr><td>梅西减C罗</td><td>0.16</td><td>0.12</td><td><b>0.19</b></td></tr></tbody></table></div>
+<p style="margin-top:14px"><span><b>我以前用错了赔率。</b>早期赔率在周五或周二下午采集，那时首发名单还没公布，临时的伤停和轮休没有算进去。临场赔率才知道谁不上。换过来以后，其他攻击手身上赔率和模型基本一比一；两人的差距是 0.19，把握 98%，把替补登场的比赛也算作没首发是 0.16。以前写的“差距只有 0.05 到 0.09”是早期赔率算出来的，用的是全生涯。</span></p>
+<p><span>赔率给两人的数都比模型高 0.25 左右。所以模型很可能把两人都估低了，幅度差不多，差距不受影响。同一个人在不同时期也不一样。按早期赔率，梅西在巴萨前期 0.26，后期 0.34，巴黎 0.22；C罗在曼联早年 0.07，皇马 0.26，尤文 0.30。</span></p>
+<p><span>一项公开发表的研究用了另一种办法：2008 到 2017 年 5.2 万场比赛，只看谁在场时球队进失球如何。梅西 0.40，C罗 0.33，差 0.07，方向相同，差距更小（<a href="https://www.mdpi.com/2076-3417/10/20/7345">Hvattum 2020</a>，表 7）。</span></p>
+<p class="sm mut"><span>临场赔率用 Pinnacle 一家，从 2012/13 赛季开始有。表里的差用未舍入的数计算。赔率没有并进上面的分数：事先定的检验是看它能不能帮模型预测没见过的比赛，结果不能。真实比分的误差接近 0.2：缺梅西每场少 0.66 个净胜球，缺C罗少 0.22 个。赔率也会受名气和投注热度影响。</span></p>
+</section>
+
+<section><h2>贡献：怎么记账，都分不出高下</h2>
+<p><span>每个进球按当时的比分、剩余时间和争冠形势，算它把夺冠概率推高了多少，再逐场相加。推高 100 个百分点记 1 分。一个进球只记一份功劳，由进球者和助攻者分，怎么分由你定。</span></p>
+<div class="ctl"><label>助攻者分走多少<output id="o-a">25%</output><input type="range" id="k-a" min="0" max="50" step="1" value="25"></label><label>罚进的点球算多少<output id="o-p">100%</output><input type="range" id="k-p" min="0" max="100" step="1" value="100"></label><label>一座欧冠抵几座联赛<output id="o-c">1</output><input type="range" id="k-c" min="0" max="5" step="0.5" value="1"></label><label>一座世界杯抵几座联赛<output id="o-w">1</output><input type="range" id="k-w" min="0" max="8" step="0.5" value="1"></label><label>一座洲际杯抵几座联赛<output id="o-n">1</output><input type="range" id="k-n" min="0" max="5" step="0.5" value="1"></label></div>
+<div class="big num" id="led" aria-live="polite"></div>
+<div class="scroll"><table style="max-width:760px" class="era"><thead><tr><th>推高夺冠概率的得分</th><th>梅西</th><th>C罗</th><th>领先的把握</th></tr></thead><tbody id="ledt"></tbody></table></div>
+<p style="margin-top:14px"><span>只算进球是 11.6 对 11.7。助攻只要分走 3% 以上，梅西的总分就更高，但在 168 种组合里，两人谁都没有达到过 95% 的把握，梅西领先的把握在 35% 到 91% 之间。</span></p>
+<p><span>滑块拉到极端才会分出高下：助攻分走一半，一座世界杯又抵 5 座联赛，梅西的把握能超过 95%；反过来，只算进球，一座欧冠抵 5 座联赛，C罗的把握是 70%，最极端的组合也只到 77%。</span></p>
+<p class="sm mut"><span>梅西 813 场，C罗 866 场，把握按赛季重抽样。1 分不等于 1 座冠军：这里只加进球和助攻，不扣踢丢的机会，也不扣球队丢球。点球如果只算比一般主罚者多罚进的部分，罚丢也扣，总分是 9.0 对 8.1，把握 67%。非点球进球里由队友助攻的，梅西占 74%，C罗占 82%。国内杯赛、点球大战没有计入。</span></p>
+<h3 style="margin-top:28px">为什么贡献接近，能力却有差距</h3>
+<p><span>贡献里，每个进球都算他的。能力只算换个人就没有的部分：他少拿 1 个预期进球的机会，球队只会少 0.25 个，其余由队友补上。用 2014/15 以后的联赛逐脚核对，两人自己的进球推高夺冠概率 3.4 分对 3.2 分，几乎一样；扣掉别人也能踢进的部分，剩 0.9 对 0.4；再加上给队友创造的机会，是 1.4 对 0.6。所以两个结论并不矛盾。</span></p>
+</section>
+
+<section class="alt"><h2>两人各自的长处</h2>
+<p><span>总分会盖掉细节，所以把单项拆开列出来。只陈述事实，不数谁赢的项目多：这些项目互相有关联，加起来投票又成了重复计算。</span></p>
+<div class="scroll"><table style="max-width:900px" class="era"><thead><tr><th></th><th>梅西</th><th>C罗</th><th>谁更高，把握</th></tr></thead><tbody id="fac"></tbody></table></div>
+<p class="sm mut" style="margin-top:12px"><span>除点球命中率外，都不含点球，把握按赛季重抽样。C罗在国家队进球更多，但他有 37 场打的是很弱的对手，梅西一场也没有。只扣对手强弱，把握降到 71%；再扣本队强弱，又回到 97%。所以只能算倾向。C罗的头球是 162 个，梅西 32 个，来源是逐场记录网站的统计。</span></p>
+</section>
+
+<section><h2>哪些地方重复计算了</h2>
+<p><span>线性相关的数据放进同一个模型，不会让总分变高：把“预期进球”原样复制成三份再算，梅西和C罗的差距还是 0.086。模型会把功劳摊到几份拷贝上。真正的重复出在模型外面。</span></p>
+<div class="scroll"><table class="gate dup stack"><thead><tr><th>检查的地方</th><th>查到什么</th><th>怎么处理</th><th>影响</th></tr></thead><tbody>
+<tr><td>一个进球记两份功劳</td><td>进球者和助攻者各记满分</td><td><b>改。</b>一个进球只记一份</td><td>17.5 对 14.4 变成 11.4 对 10.5，对梅西不利</td></tr>
+<tr><td>杯赛逐场相加</td><td>走得越远，后面的大场面越多，等于把“这届走得远”的运气也算成他的功劳</td><td><b>改。</b>从开赛前整届拿掉他</td><td>梅西的世界杯从 0.30 座降到 0.15，C罗的欧冠从 0.92 降到 0.78</td></tr>
+<tr><td>冠军难度再乘一次</td><td>比赛分量里已经有夺冠概率，难度又把它乘了一遍</td><td><b>删</b></td><td>原来的稀缺度加权是 24.3 对 7.2，对梅西有利</td></tr>
+<tr><td>能力和“假如没有他”当成两份证据</td><td>后者就是前者乘以比赛分量，两人的比赛分量合计又差不多，20.6 对 19.0</td><td><b>合并。</b>只算一份证据</td><td>原来的写法对梅西有利</td></tr>
+<tr><td>“扣掉替补”的进球账</td><td>和“假如没有他”问的是同一件事，而且只算进了的球，没算踢丢的</td><td><b>删</b></td><td>原来 7.9 对 7.7，两人都偏高，C罗偏高得更多</td></tr>
+<tr><td>关键时刻的手感</td><td>“进球恰好在关键时刻”混进了能力的账</td><td><b>移出</b></td><td>移出后，梅西加 0.08 座，C罗减 0.08 座</td></tr>
+<tr><td>三张进球助攻表</td><td>全部比赛、淘汰赛、按分量加权，用的是同一批进球</td><td><b>合并。</b>只留一张主表</td><td>都不偏</td></tr>
+<tr><td>九个维度、140 个口径</td><td>八种常用指标只相当于 3.4 个独立维度，数几胜几负等于重复投票</td><td><b>移出结论</b></td><td>原来的 30 格对 20 格，对梅西有利</td></tr>
+<tr><td>联赛强弱</td><td>模型已经自带：英超阵容更高，法甲更低。再校正一次，对欧战的预测反而变差</td><td><b>不加</b></td><td>每人只差 0.01 左右</td></tr>
+<tr><td>创造机会和把握机会</td><td>进球这一项在第一步去掉，结果不变，没有重复</td><td>保留</td><td>都不偏</td></tr></tbody></table></div>
+</section>
+
+<section class="alt"><h2>从微观到宏观，每一级拿什么验证</h2>
+<div class="scroll"><table class="gate stack"><thead><tr><th>从哪到哪</th><th>怎么验证</th><th>结果</th></tr></thead><tbody>
+<tr><td>动作到机会</td><td>只用过去赛季的数据，预测换人之后球队预期进球的变化</td><td><b>通过。</b>实际变化是预测的 1.1 倍</td></tr>
+<tr><td>机会到进球</td><td>过去的把握能力，能不能延续到下一阶段</td><td><b>没通过。</b>能延续，但幅度估小了：实际是预测的 1.46 倍，上限 1.4。在整场比分里也看不出作用</td></tr>
+<tr><td>球员到球队</td><td>591 场模型从没见过的欧战，两队来自不同的联赛体系，看首发十一人影响力之和能否预测比分</td><td><b>通过。</b>相关 0.35，高于“球队上赛季强弱”的 0.25。把球员打乱后降到 0.01</td></tr>
+<tr><td>球队到整季</td><td>个人影响力相加，能还原多少球队之间的差距</td><td>4 到 6 成。其余属于教练、配合和没有记录的东西，不分给任何人</td></tr>
+<tr><td>赛季到冠军</td><td>两人 102 个赛季和杯赛，模拟的夺冠概率和真实冠军数对照</td><td><b>通过。</b>概率合计 29.6 座，实际 32 座。按概率高低分五档，也都对得上</td></tr>
+<tr><td>顶尖攻击手，用赔率查</td><td>其他顶尖攻击手没首发的 2956 场，临场赔率跌多少，和模型说的比</td><td><b>通过。</b>赔率的跌幅是模型的 1.06 倍，区间 0.92 到 1.20。只看确定缺阵的 696 场是 1.3 倍</td></tr>
+<tr><td>模型说的把握准不准</td><td>585 名其他攻击手确定缺阵的比赛，两两配对，模型说有九成以上把握的，赔率是否同意</td><td><b>没通过。</b>一致的有 69%，本该有 75%；换临场赔率是 76% 对 83%。已把误差放大 1.55 到 1.8 倍</td></tr>
+<tr><td>缺阵时的真实比分</td><td>其他攻击手确定缺阵时，真实比分跌多少，和模型、赔率比</td><td><b>对不上。</b>真实跌 0.14，临场赔率 0.05，模型 0.03。后卫也是真实跌得更多，原因没有查清。第一份外部审查时我已算出最顶尖那批是 0.25，当时漏写</td></tr>
+<tr><td>最顶尖的 1% 球员，用比赛查</td><td>他们缺阵时，球队创造的机会是否真的变少那么多</td><td><b>证实不了。</b>实际是预测的 0.03 倍，误差很大。梅西和C罗正在这一档</td></tr></tbody></table></div>
+<p style="margin-top:14px"><span>所以模型认得出阵容强弱，对一般的顶尖攻击手也有赔率作旁证。但梅西和C罗又超出了这个范围，两人都很可能被估低，幅度相近。能力模型事先定了七关，过了六关，其中“打乱球员后效果应该消失”这一关，是更正一处算法之后才过的。</span></p>
+</section>
+
+<section><h2>梅西和内马尔：为什么以前分不开</h2>
+<p><span>如果连他们都分不出，多半是算法有问题。这次查清了：以前拿梅西的 27 到 35 岁去比内马尔的 22 到 30 岁，而且只看每 90 分钟，不看谁踢得多。</span></p>
+<div class="scroll"><table style="max-width:900px" class="era"><thead><tr><th>怎么比</th><th>梅西</th><th>内马尔</th><th>梅西更高的把握</th></tr></thead><tbody>
+<tr><td>原来的比法，每 90 分钟净胜球</td><td>0.30</td><td>0.22</td><td>86%</td></tr>
+<tr><td>同样取 21 到 31 岁</td><td>0.34</td><td>0.22</td><td>93%</td></tr>
+<tr><td>2014/15 以后同队的五季，每 90 分钟非点球进球加助攻</td><td>1.20</td><td>0.92</td><td>按场算 99%，按季算 98%</td></tr>
+<tr><td>　其中巴萨三季</td><td>1.36</td><td>0.89</td><td>&gt;99%</td></tr>
+<tr><td>　其中巴黎两季，梅西 34 到 35 岁</td><td>0.92</td><td>1.00</td><td>37%</td></tr>
+<tr><td>2013 年以后，假如没有他会少几座冠军</td><td>3.5</td><td>1.7</td><td>99%</td></tr></tbody></table></div>
+<p style="margin-top:14px"><span>直接比较和总量都能分开，只有模型的每 90 分钟能力还差一点：表里是 93%，校准后只有八成左右。我没有为了让它过线去改模型，所以能力这一层对梅西和C罗也只说“倾向”。</span></p>
+<p><span>这一项只用来找毛病：不过就降低说法，过了也不加分。因为凡是把梅西估高的模型，都更容易过这一关。</span></p>
+</section>
+
+<section class="alt"><h2>四个独立审查查到了什么</h2>
+<p><span>审查者互不相干，也都没有看到我的自查结果。前两个和我是同类模型，第三个是 Google 的 Gemini，第四个没有注明型号。规则事先写死：审查只能让能力的结论变弱，不能变强。</span></p>
+<h3 style="margin-top:28px">盲审：隐去姓名，自己选方法</h3>
+<p><span>盲审者拿到 2014 年以后的五大联赛数据，球员、球队、联赛都换成了代号，15 名攻击手里混着这三个人，它不知道在比谁。</span></p>
+<div class="scroll"><table style="max-width:760px" class="era"><thead><tr><th>每 90 分钟净胜球</th><th>我的模型</th><th>盲审</th></tr></thead><tbody>
+<tr><td>梅西</td><td>0.30</td><td>0.46</td></tr><tr><td>C罗</td><td>0.15</td><td>0.29</td></tr><tr><td>内马尔</td><td>0.22</td><td>0.36</td></tr>
+<tr><td><b>梅西比C罗多</b></td><td><b>0.15</b>，把握 97%</td><td><b>0.16</b>，把握 94.6%</td></tr><tr><td><b>梅西比内马尔多</b></td><td><b>0.08</b>，把握 86%</td><td><b>0.10</b>，把握 83%</td></tr></tbody></table></div>
+<p style="margin-top:14px"><span>两边算出的差距几乎一样。它换了 13 种设定，梅西每一种都高于C罗，差距从 0.07 到 0.20，最小的两种都偏重“有他没他”的表现。它的整体水平偏高，一半是因为给 15 名顶尖攻击手统一加了一项，对先后影响很小。</span></p>
+<p><span>它用的是同一批比赛，所以这不是第二份证据，只说明结论不是我挑方法挑出来的。</span></p>
+<p class="sm mut"><span>15 人里，梅西排第一的可能是 59%，姆巴佩、内马尔、萨拉赫也可能更高。C罗的估计排第 7，区间是第 2 到第 14，这里只有C罗 29 岁以后的比赛。</span></p>
+<h3 style="margin-top:28px">代码审查：查全部程序和报告</h3>
+<p><span>共 16 条意见，两个方向的错误都有。我逐条另写程序复核过，下面是影响数字或说法的几条。</span></p>
+<div class="scroll"><table class="gate dup stack"><thead><tr><th>查到什么</th><th>有利于</th><th>怎么处理</th></tr></thead><tbody>
+<tr><td>欧冠两回合没算客场进球规则</td><td>C罗</td><td>改。梅西的欧冠得分加 0.28，C罗减 0.16</td></tr>
+<tr><td>“扣掉替补”只算进了的球，没算踢丢的</td><td>C罗</td><td>删，这个问题改由“假如没有他”回答</td></tr>
+<tr><td>杯赛逐场相加，把走得远的运气算成功劳</td><td>梅西的世界杯，C罗的欧冠</td><td>改成整届拿掉他，梅西的世界杯少了一半</td></tr>
+<tr><td>联赛的比赛分量用了后来场次的赔率</td><td>梅西</td><td>改成只用当天已知的，梅西减 0.16，C罗加 0.03</td></tr>
+<tr><td>拿“分得开梅西和内马尔”给模型放行</td><td>梅西</td><td>改成只能降级</td></tr>
+<tr><td>没写“有他没他”的证据方向相反</td><td>梅西</td><td>写进能力一节</td></tr>
+<tr><td>2014 年以前的能力多半是推算的</td><td>梅西</td><td>写明，年龄比较只用两人都有数据的 29 到 35 岁</td></tr>
+<tr><td>“欧冠淘汰赛C罗占优”没有到 95% 的把握</td><td>C罗</td><td>删，只写谁的得分更高</td></tr>
+<tr><td>进球账用“座”做单位</td><td>两人都偏高</td><td>改成“分”</td></tr></tbody></table></div>
+<p style="margin-top:14px"><span>只有一条没有全照做：审查者建议“假如没有他”只留强队替补这一种参照，我把两种都列了出来。后来强队替补换成了身价接近的前锋。复核时我还查到一处原始数据错误：2009/10 赛季欧冠半决赛，国际米兰 3 比 1 胜巴萨那场，年份记错了，已经改正。</span></p>
+<h3 style="margin-top:28px">外部审查一：不给方法，自己从头找证据</h3>
+<p><span>它先独立回答“谁更强”，再看我的八条结论。它自己的答案也是梅西更强，把握 80% 到 85%。它的意见我没有照单全收，逐条复算后处理如下。</span></p>
+<div class="scroll"><table class="gate dup stack"><thead><tr><th>它的意见</th><th>复算结果</th><th>怎么处理</th></tr></thead><tbody>
+<tr><td>C罗只比强队替补多带来 1 座冠军，严重低估</td><td><b>成立。</b>赔率给的是 0.21，我的模型只有 0.06。但它说的“三路证据”只有赔率这一路站得住：它的在场数据误差太大，产出那一路用的折算率是假设的</td><td>先改成两把尺子并列，后来把冠军数降为附注。换临场赔率后，两人都被低估，幅度相近</td></tr>
+<tr><td>94% 到 99% 的把握说重了</td><td><b>方向成立。</b>它假设的误差是 0.12 到 0.15，没有依据。用其他球员量出来，每人约 0.04</td><td>先降到约九成，第二份审查后再降到八到九成</td></tr>
+<tr><td>国家队进球率没有扣对手强弱</td><td><b>成立。</b>结果取决于怎么扣，C罗的把握从 71% 到 97%</td><td>降为“倾向”</td></tr>
+<tr><td>漏了C罗的欧冠淘汰赛效率和头球</td><td><b>成立。</b>淘汰赛C罗更高的把握是 87%</td><td>补进长处表</td></tr>
+<tr><td>贡献算到 2026 年，梅西应是 75%</td><td><b>不成立。</b>我的账本已经算到 2026 年世界杯。它更高，是因为助攻和进球各记满分，一个进球算了两次</td><td>不改</td></tr>
+<tr><td>和内马尔只有 93%，说明模型忽视出勤</td><td><b>不成立。</b>每 90 分钟的能力本来就不该含出勤，出勤算在“假如没有他”里，那里是 99%</td><td>不改</td></tr></tbody></table></div>
+<p style="margin-top:14px"><span>赔率这一项其实早就算过，总审查重写报告时我拿掉了，也没有交代。这是我的疏漏，现在补回。</span></p>
+<h3 style="margin-top:28px">外部审查二：同样不给方法</h3>
+<p><span>它的答案也是梅西更强，把握七成。它自己建的在场模型只给出 0.01 到 0.06 的差距，误差很大，既排除不了零，也排除不了 0.15。它另一个只看首发名单的模型（西甲 2009 到 2016 年）还略偏向C罗，加上球队因素后两人持平。这类数据误差太大，单靠它分不出这两个人。</span></p>
+<div class="scroll"><table class="gate dup stack"><thead><tr><th>它的意见</th><th>复算结果</th><th>怎么处理</th></tr></thead><tbody>
+<tr><td>概率要校准：说有九成把握的，是不是真有九成对</td><td><b>成立。</b>我以前没有查过。查了，模型偏自信</td><td>把握从 94%–99% 降到 81%–92%</td></tr>
+<tr><td>29 到 35 岁谁更强，没有稳定结论</td><td><b>部分成立。</b>早期赔率给出 −0.05 到 0.02；换临场赔率是 0.06 到 0.11，把握 76% 到 83%</td><td>删去“差距不能用年纪解释”，改成弱倾向</td></tr>
+<tr><td>冠军数对假设太敏感，不能当成历史事实</td><td><b>大体成立。</b>按它的问法重算，得到同样的结论。它说可能漏掉的没夺冠赛季和淘汰赛，我本来就算了；误差区间算过，但页面没写</td><td>降为附注，写明最可能的值、区间和算不准的原因</td></tr>
+<tr><td>和内马尔比，按赛季重抽只有 94%</td><td><b>部分成立。</b>它加了欧冠和点球；用我的口径是 98%</td><td>两种把握都写</td></tr>
+<tr><td>C罗对莱万特的两场，首发和替补记反了</td><td><b>成立。</b>已和另一个数据库的名单核对</td><td>改正，结果几乎不变</td></tr>
+<tr><td>“同样的球队”没有说清是哪种球队</td><td><b>成立。</b>0.15 是对各种球队的平均</td><td>写进局限</td></tr></tbody></table></div>
+</section>
+
+<section><h2>每个选择对谁有利</h2>
+<p><span>下面是会影响结论的选择，以及换一种做法会偏向谁。</span></p>
+<div class="scroll"><table class="gate stack"><thead><tr><th>现在的做法</th><th>换一种</th><th>对谁有利</th></tr></thead><tbody>
+<tr><td>能力里包含把握机会</td><td>不算它，差距从 0.15 降到 0.09，把握再低 3 到 4 个百分点</td><td>梅西</td></tr>
+<tr><td>37 项数据全用</td><td>高相关的只留一项，差距降到 0.12</td><td>梅西</td></tr>
+<tr><td>能力从 2014/15 赛季算起</td><td>2008 到 2012 年单独算，创造机会是C罗略高，加上把握机会仍是梅西更高</td><td>不明</td></tr>
+<tr><td>助攻分走四分之一</td><td>只算进球 11.6 对 11.7；各分一半 11.3 对 9.3</td><td>取中间</td></tr>
+<tr><td>罚进的点球记满分</td><td>只算比一般主罚者多罚进的部分，罚丢也扣，9.0 对 8.1</td><td>几乎没有</td></tr>
+<tr><td>国内杯赛不计</td><td>没有算过。两人的国内杯赛冠军数接近</td><td>不明</td></tr>
+<tr><td>冠军各算一座</td><td>抬高欧冠对C罗有利，抬高世界杯对梅西有利</td><td>由你来定</td></tr>
+<tr><td>美洲杯和欧洲杯一样重</td><td>美洲杯对阿根廷更容易：七届的夺冠概率合计 1.5，葡萄牙六届欧洲杯合计 0.3</td><td>梅西</td></tr>
+<tr><td>不加联赛强弱校正</td><td>加上后，西甲略升，意甲和法甲略降，每人不超过 0.02</td><td>几乎没有</td></tr></tbody></table></div>
+</section>
+
+<section class="alt"><h2>舍弃了什么，为什么</h2>
+<ul>
+<li><b>九个维度对比图和“几胜几负”。</b>维度互相重叠，其中“首发时的真实比分”几乎不可重复。</li>
+<li><b>140 个口径。</b>除了重叠，还查出一处错误：来源没有逐场的罚丢记录，旧程序当成 0 用，“点球超出预期”的 20 格全部作废。剩下 120 格是 29 对 15。</li>
+<li><b>旧的联合估计和 1296 组设定。</b>没有通过检验，早已撤回。</li>
+<li><b>冠军难度和稀缺度加权。</b>与比赛分量重复。</li>
+<li><b>巴萨的夺冠概率里有多少是梅西自己。</b>用的是已撤回的旧估计。</li>
+<li><b>触球价值、公认排名训练、贝肯鲍尔对穆勒、范戴克对前锋。</b>都没有通过各自的检验。它们说明这套方法不能跨位置比较，后卫和前锋不能放在一起排。</li>
+<li><b>“越到关键越稳定”。</b>当时没有给误差，而且这种表现在其他球员身上不能重复。</li>
+<li><b>561 场替补价值账本、机会成本、霍利和乔丹。</b>帮助理解概念，不提供新的证据。</li></ul>
+<details><summary>附录：成立但不进入主结论的分析</summary>
+<h3 style="margin-top:20px">按年代，用当时有的数据比</h3><p class="sm mut">每 90 分钟多带来的净胜球。不同年代的尺子不同，只能横着比</p>
+<div class="scroll"><table style="max-width:860px" class="era"><thead><tr><th>时段</th><th>创造机会<br>梅西 / C罗</th><th>把握机会<br>梅西 / C罗</th><th>合计<br>梅西 / C罗</th><th>梅西更高<br>的把握</th></tr></thead><tbody>
+<tr><td>2008–2012</td><td>0.20 / <b>0.25</b></td><td><b>0.36</b> / 0.13</td><td><b>0.56</b> / 0.37</td><td>93%</td></tr>
+<tr><td>2012–2014</td><td><b>0.28</b> / 0.22</td><td><b>0.10</b> / 0.02</td><td><b>0.38</b> / 0.24</td><td>94%</td></tr>
+<tr><td>2014 以后</td><td><b>0.22</b> / 0.14</td><td><b>0.08</b> / 0.01</td><td><b>0.30</b> / 0.15</td><td>97%</td></tr></tbody></table></div>
+<p class="sm mut" style="margin-top:12px"><span>最早四季的模型五关过了四关。它对梅西的优势依赖“把握机会”，这一项打折后把握降到 74%。表里的把握都没有校准。</span></p>
+<h3 style="margin-top:24px">角色：终结还是创造</h3><p class="sm mut">2014/15 赛季以后的联赛，个人非点球产出的构成</p>
+<div class="scroll"><table style="max-width:760px" class="era"><thead><tr><th>占个人产出</th><th>梅西</th><th>C罗</th></tr></thead><tbody>
+<tr><td>接队友传球射门和补射</td><td>40%</td><td><b>65%</b></td></tr><tr><td>给队友创造机会</td><td><b>40%</b></td><td>22%</td></tr><tr><td>自己创造的射门</td><td>20%</td><td>13%</td></tr></tbody></table></div>
+<p class="sm mut" style="margin-top:12px"><span>C罗在曼联一期的作用是否更大，证实不了：当时没有过人和关键传球的记录。有他比没他，2006 到 2009 年每场多 0.41±0.32 个净胜球，尤文时期是 0.54±0.38。</span></p>
+<h3 style="margin-top:24px">不赢就回家的比赛</h3>
+<p><span>贡献账本里只取淘汰赛：欧冠C罗更多，国家队大赛梅西更多，合起来分不出高下。把他的进球和助攻从比分里拿掉，欧冠里C罗 34 轮有 12 轮会变成出局，梅西 27 轮有 10 轮；国家队是C罗 12 轮中 1 轮，梅西 26 轮中 5 轮。“关键战更强”在其他 196 名球员身上不能重复，所以只算功劳，不算能力。</span></p></details>
+</section>
+
+<section><h2>哪些地方要打折扣</h2>
+<ul>
+<li><b>缺阵不是抽签决定的。</b>伤病和轮休有选择性。控制了对手、主客场和赛季进程，仍不可能像药物试验那样干净。</li>
+<li><b>细分数据来得晚。</b>射门数据从 2014/15 赛季才有，盘带、关键传球等 32 项从 2017/18 赛季才有。两人更早的巅峰只能用较粗的数据。</li>
+<li><b>假设他在国家队的能力和俱乐部一样，也假设换到哪支球队作用都相同。</b>缺组织者的球队也许更需要梅西，缺终结者的球队也许更需要C罗，这里算的是平均。</li>
+<li><b>没有度量的东西。</b>跑位牵制、领袖作用、防守投入没有直接数据。这可能低估C罗的无球跑动，也可能低估梅西的回撤组织。</li>
+<li><b>沙特和美国联赛没有计入。</b></li>
+<li><b>审查者都是 AI。</b>前两个和我是同类模型，可能有相同的盲点；后两个是另外找的，但用的数据大多相同。还没有人类专家看过。</li>
+<li><b>考试赛季已经用过。</b>这次改动之后，除了跨联赛的那 591 场，没有新的比赛可以再考一次。</li></ul><h3 style="margin-top:28px">附注：假如没有他，会少几座冠军</h3>
+<p><span>没有他，换成一名身价接近的前锋，球队整个生涯会少拿几座冠军？最可能的答案是<b>梅西约 7.6 座，C罗约 4 座</b>，但误差很大。它是能力乘以比赛分量，不是新证据，<b>不能拿来比较两人谁更强</b>。</span></p>
+<div class="key" style="margin-top:18px"><span><svg class="ln" viewBox="0 0 26 8"><path d="M0 4H26" stroke="var(--m)" stroke-width="3"/></svg><svg class="ln" viewBox="0 0 26 8"><path d="M0 4H26" stroke="var(--r)" stroke-width="3"/></svg>三把尺子合并</span><span><svg class="ln" viewBox="0 0 26 8"><path d="M0 4H26" stroke="var(--mut)" stroke-width="1.6" stroke-dasharray="6 4"/></svg>只用我的模型</span><span><svg class="ln" viewBox="0 0 26 8"><path d="M0 4H26" stroke="var(--mut)" stroke-width="1.6"/></svg>只用临场赔率</span><span><svg class="ln" viewBox="0 0 26 8"><path d="M0 4H26" stroke="var(--mut)" stroke-width="2" stroke-dasharray="1.5 4"/></svg>只用真实比分</span></div>
+<div><div id="pool" style="max-width:760px"></div></div>
+<p class="sm mut" style="margin-top:6px"><span>横轴是少拿几座冠军，曲线越高越可能，阴影是中间的 68%。指到图上，可以看少于某个数的可能性。</span></p>
+<div class="scroll"><table style="max-width:760px" class="era"><thead><tr><th>少拿几座冠军</th><th>最可能</th><th>68% 落在</th><th>95% 落在</th></tr></thead><tbody id="ttl"></tbody></table></div>
+<p style="margin-top:14px"><span><b>怎么合并。</b>曲线越窄说明越准，权重越大，按误差平方的倒数加权。C罗是模型 22%、赔率 66%、比分 11%；梅西是 29%、52%、19%。如果几把尺子的峰离得太远，说明其中有偏差，合并后的曲线要加宽。梅西的三个峰在 4.4、7.4 和 12.5，所以他合并后比单用赔率还宽。</span></p>
+<p><span><b>这个峰并不牢。</b>去掉某一把尺子或改变权重，C罗的峰在 2.5 到 4.7 座之间，梅西在 6.7 到 9.2 座之间。任何主力缺阵时真实比分都会多跌一些，原因没查清，可能把两人都抬高。梅西比C罗多约 3.6 座，95% 区间是 −0.2 到 7.2，还包含 0。</span></p>
+<p><span>身价接近的前锋是这样选的：每季取首发里其余十人，看各自的身价在本位置排第几，求平均，再找排位相同的五大联赛前锋。2008 年以前没有首发名单，2014 年以前没有前锋的能力数据，借用后来同档位的数据。国家队比赛没有这样的身价数据，仍用强队替补。</span></p>
+<p><span>为什么算不准：每场差 0.05 个净胜球，累加整个生涯就差 0.7 到 1 座。C罗缺阵的联赛只有 106 场，要把误差压到半座以内，大约需要一万场。冠军数还受球队领先多少影响：假设两人一样强，只看已经拿到的联赛冠军，也会算出C罗略多，4.7 对 4.5 座，因为他的冠军更多是险胜。2023 年以后的大赛，两人都没有五大联赛数据可以估计能力，不计。</span></p>
+</section>
+
+<section class="alt"><h2>用了哪些数据</h2>
+<div class="scroll"><table class="gate stack"><thead><tr><th>数据</th><th>规模</th><th>用在哪里</th><th>来源</th></tr></thead><tbody>
+<tr><td>首发、换人、进球</td><td>五大联赛 2014/15 以后 19,943 场</td><td>能力：有他没他</td><td>Transfermarkt 公开数据集</td></tr>
+<tr><td>射门与预期进球</td><td>同一批比赛，50 万次射门</td><td>能力：创造和把握机会</td><td>Understat，经 worldfootballR 存档</td></tr>
+<tr><td>传球、带球、触球等 32 项</td><td>2017/18 以后</td><td>能力</td><td>FBref，经 worldfootballR 存档</td></tr>
+<tr><td>赔率与赛果</td><td>五大联赛 43,353 场，2002/03 以后</td><td>比赛分量；另一把尺子</td><td>football-data.co.uk</td></tr>
+<tr><td>欧冠和国家队赛果</td><td>欧冠 2,494 场，国家队 5 万场</td><td>比赛分量</td><td>engsoccerdata、Transfermarkt、martj42/international_results、RSSSF</td></tr>
+<tr><td>两人逐场记录、点球主罚数</td><td>计入 813 场和 866 场</td><td>贡献</td><td>messivsronaldo.app</td></tr>
+<tr><td>早年首发与逐人事件</td><td>2008 到 2016 年 14,585 场</td><td>附录：按年代比较</td><td>European Soccer Database</td></tr></tbody></table></div>
+<p class="sm mut" style="margin-top:14px"><span>两人的俱乐部进球在两个独立来源之间逐场核对，可匹配的 1007 场全部一致。数据截至 2026 年 12 月 27 日。</span></p></section>
+
+<div id="tip" role="status"></div>
+
+<script>
+{
+const D=/*DATA*/null,$=i=>document.getElementById(i),f=(x,n=2)=>(+x.toFixed(n)<0?'−':'')+Math.abs(x).toFixed(n),s=(x,n=2)=>(x>=0?'+':'−')+Math.abs(x).toFixed(n),pc=x=>x>.995?'&gt;99%':x<.005?'&lt;1%':Math.round(x*100)+'%',C={'梅西':'--m','C罗':'--r','内马尔':'--n'};
+const tip=$('tip');addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-tip]');if(!t){tip.style.opacity=0;return}tip.textContent=t.dataset.tip;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(e.clientY+18+tip.offsetHeight>innerHeight?e.clientY-tip.offsetHeight-10:e.clientY+18)+'px'});
+// 一行多个球员：点 + 95% 区间
+const row=(lab,sub,pts,lo,hi,n=2,un='')=>{const x=v=>Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100)),h=pts.length*18+10;return `<div class="rg"><div>${lab}<small class="mut">${sub}</small></div><div class="t" style="height:${h}px;--z:${x(0)}%">${pts.map(([p,v,a,b],i)=>`<span data-tip="${p} ${f(v,n)}${un}，95% 区间 ${f(a,n)} 到 ${f(b,n)}"><u style="top:${13+i*18}px;left:${x(a)}%;width:${x(b)-x(a)}%;background:var(${C[p]})"></u><i style="top:${14+i*18}px;left:${x(v)}%;background:var(${C[p]})"></i></span>`).join('')}</div><div class="v num">${pts.map(([p,v])=>`<b style="--c:var(${C[p]})">${f(v,n)}</b>`).join('')}</div></div>`},ci=([v,sd])=>[v,v-1.96*sd,v+1.96*sd],A=D.ability;
+$('abi').innerHTML=[['创造机会','让球队多得的预期进球','造机会'],['把握机会','比预期多踢进的','把握机会'],['合计','每 90 分钟净胜球','合计']].map(([l,u,k])=>row(l,u,['梅西','C罗','内马尔'].map(p=>[p,...ci(A[p][k])]),-.12,.46)).join('');
+$('gap').innerHTML=D.gap.map(g=>`<tr><td>${g[0]}</td><td>${s(g[4])}</td><td>${pc(g[6])}</td><td><b>${g.at(-1).map(pc).join('–')}</b></td><td>${g.at(-2)}</td></tr>`).join('');
+$('ttl').innerHTML=[['梅西','messi'],['C罗','ronaldo']].map(([n,w])=>{const a=D.pool[w].r;return `<tr><td>${n}</td><td><b>约 ${f(a[0]+.001,1)}</b></td><td>${f(a[1],1)} 到 ${f(a[2],1)}</td><td>${f(a[3],1)} 到 ${f(a[4],1)}</td></tr>`}).join('');
+// 三把尺子和合并后的分布
+{const G=D.pool.g,box=$('pool'),draw=()=>{const W=Math.max(280,box.clientWidth),H=190,x=v=>(v-G[0])/(G.at(-1)-G[0])*W;box.innerHTML=[['梅西','messi','--m'],['C罗','ronaldo','--r']].map(([n,w,c])=>{const q=D.pool[w],top=Math.max(...q.c.flat())*1.22,y=v=>H-26-v/top*(H-26),P=k=>q.c[k].map((v,i)=>(i?'L':'M')+x(G[i]).toFixed(1)+' '+y(v).toFixed(1)).join(''),[pk,lo,hi]=q.r,at=v=>{const i=Math.min(G.length-2,Math.max(0,Math.floor((v-G[0])/(G[1]-G[0])))),u=(v-G[i])/(G[1]-G[0]);return q.c[0][i]*(1-u)+q.c[0][i+1]*u},sh=[lo,...G.filter(v=>v>lo&&v<hi),hi];return `<div style="margin-bottom:14px"><h4 style="margin:0;font-size:15px">${n}</h4><svg data-w="${w}" viewBox="0 0 ${W} ${H}" style="height:${H}px;touch-action:pan-y" role="img" aria-label="${n}：最可能约 ${f(pk+.001,1)} 座，68% 在 ${f(lo,1)} 到 ${f(hi,1)} 座"><path d="M${x(lo)} ${y(0)}${sh.map(v=>'L'+x(v).toFixed(1)+' '+y(at(v)).toFixed(1)).join('')}L${x(hi)} ${y(0)}Z" fill="var(${c})" opacity=".16"/><path d="M0 ${y(0)}H${W}" stroke="var(--line)"/>${[0,4,8,12,16].map(v=>`<text x="${x(v)}" y="${H-6}" text-anchor="${v==16?'end':'middle'}">${v}</text>`).join('')}<path d="${P(1)}" fill="none" stroke="var(--mut)" stroke-width="1.6" stroke-dasharray="6 4"/><path d="${P(2)}" fill="none" stroke="var(--mut)" stroke-width="1.6"/><path d="${P(3)}" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="1.5 4"/><path d="M${x(pk)} ${y(0)}V${y(at(pk))}" stroke="var(${c})"/><path d="${P(0)}" fill="none" stroke="var(${c})" stroke-width="2.6"/><text class="k" x="${x(pk)-10}" y="13" text-anchor="end">最可能约 ${f(pk+.001,1)} 座</text><path class="h" stroke="var(--ink)" stroke-dasharray="2 3" d=""/><text class="k q" y="13"></text></svg></div>`}).join('');box.querySelectorAll('svg').forEach(e=>{const q=D.pool[e.dataset.w],s=q.c[0].reduce((a,b)=>a+b,0),h=e.querySelector('.h'),l=e.querySelector('.q');e.onpointermove=v=>{const r=e.getBoundingClientRect(),k=Math.max(0,Math.min(1,(v.clientX-r.left)/r.width)),g=G[0]+k*(G.at(-1)-G[0]),a=q.c[0].reduce((m,b,i)=>m+b*Math.max(0,Math.min(1,(g-G[i])/(G[1]-G[0])+.5)),0)/s;h.setAttribute('d',`M${k*W} 20V${H-26}`);l.textContent=`少于 ${f(g,1)} 座：${Math.round(a*100)}%`;l.setAttribute('x',W);l.setAttribute('text-anchor','end')};e.onpointerleave=()=>{h.setAttribute('d','');l.textContent=''}})};draw();let w0=box.clientWidth;addEventListener('resize',()=>{if(box.clientWidth!==w0){w0=box.clientWidth;draw()}})}
+$('fac').innerHTML=[['五大联赛，每 90 分钟进球','五大联赛|非点球进球',2],['五大联赛，每 90 分钟助攻','五大联赛|助攻',2],['每 90 分钟给队友创造的预期进球<br><small class="mut">2014/15 以后的联赛</small>','每 90 分钟传出机会 xA',2],['每 90 分钟自己得到的预期进球<br><small class="mut">2014/15 以后的联赛</small>','每 90 分钟射门机会 npxG',2],['每 1 个预期进球，踢进几个','进球 ÷ 预期进球',2],['点球命中率','点球命中率',0],['欧冠，每 90 分钟进球','欧冠|非点球进球',2],['欧冠淘汰赛，每 90 分钟进球','欧冠淘汰赛|非点球进球',2],['国家队正式比赛，每 90 分钟进球','国家队正式比赛|非点球进球',2],['国家队正式比赛，每 90 分钟助攻','国家队正式比赛|助攻',2]].map(([l,k,n])=>{const x=D.facts[k],g=v=>n?f(v,n):Math.round(v*100)+'%',m=x[0]>x[1],p=Math.max(x[2],1-x[2]);return `<tr><td>${l}</td><td>${m?`<b>${g(x[0])}</b>`:g(x[0])}</td><td>${m?g(x[1]):`<b>${g(x[1])}</b>`}</td><td>${k==='国家队正式比赛|非点球进球'?'C罗 71% 到 97%':(m?'梅西':'C罗')+' '+pc(p)}</td></tr>`}).join('');
+for(const c of document.querySelectorAll('.stack td'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent;
+// 贡献账本：每个进球一份功劳；按赛季重抽样
+const L=D.ledger.t,W=['messi','ronaldo'],mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},R=mul(27),B=3000,I=W.map(w=>{const n=L[w][0][0].length;return Array.from({length:B},()=>Uint8Array.from({length:n},()=>R()*n))});
+const sea=(w,a,p,wt)=>L[w][0][0].map((_,j)=>wt.reduce((q,k,i)=>q+k*(L[w][i][0][j]-a*L[w][i][1][j]+p*L[w][i][2][j]+a*L[w][i][3][j]),0)),sum=v=>v.reduce((a,b)=>a+b,0),boot=(v,k)=>I[k].map(ix=>{let t=0;for(const j of ix)t+=v[j];return t});
+const cmp=(a,p,wt)=>{const v=W.map(w=>sea(w,a,p,wt)),b=v.map(boot);return{t:v.map(sum),b,p:b[0].filter((x,i)=>x>b[1][i]).length/B}},who=p=>p>=.5?`梅西 ${pc(p)}`:`C罗 ${pc(1-p)}`,q=(v,z)=>[...v].sort((a,b)=>a-b)[Math.floor(z*(v.length-1))];
+const led=()=>{const a=$('k-a').value/100,p=$('k-p').value/100,c=+$('k-c').value,w=+$('k-w').value,n=+$('k-n').value;$('o-a').textContent=$('k-a').value+'%';$('o-p').textContent=$('k-p').value+'%';$('o-c').textContent=c;$('o-w').textContent=w;$('o-n').textContent=n;
+const T=cmp(a,p,[1,c,w,n]);$('led').innerHTML=`<div><strong>${f(T.t[0],1)}</strong><span class="sm mut">梅西</span></div><div><strong>${f(T.t[1],1)}</strong><span class="sm mut">C罗</span></div><div><strong>${pc(Math.max(T.p,1-T.p))}</strong><span class="sm mut">${T.p>=.5?'梅西':'C罗'}领先的把握${Math.max(T.p,1-T.p)>=.95?'':'，分不出高下'}</span></div>`;
+$('ledt').innerHTML=[['其中联赛',[1,0,0,0]],['其中欧冠',[0,1,0,0]],['其中世界杯和洲际杯',[0,0,1,1]]].map(([l,k])=>{const x=cmp(a,p,k),hi=x.t[0]>x.t[1];return `<tr><td>${l}</td><td>${hi?`<b>${f(x.t[0],1)}</b>`:f(x.t[0],1)}</td><td>${hi?f(x.t[1],1):`<b>${f(x.t[1],1)}</b>`}</td><td>${who(x.p)}</td></tr>`}).join('')};
+for(const i of ['k-a','k-p','k-c','k-w','k-n'])$(i).addEventListener('input',led);led();
+// 开头总图
+{const T=cmp(.25,1,[1,1,1,1]);$('lead').innerHTML=row('能力','每 90 分钟多带来的净胜球',['梅西','C罗'].map(p=>[p,...ci(A[p]['合计'])]),0,.5)+row('贡献','进球和助攻推高夺冠概率的得分',['梅西','C罗'].map((p,k)=>[p,T.t[k],q(T.b[k],.025),q(T.b[k],.975)]),0,20,1)}
+}
+</script>
+
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>

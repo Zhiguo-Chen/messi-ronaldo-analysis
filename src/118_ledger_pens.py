@@ -1,0 +1,7 @@
+"""贡献账本：点球只算比一般主罚者多出的部分，罚丢也扣（命中率 .778，主罚与罚进数来自 messivsronaldo.app 分赛事记录）；其余与 113 相同"""
+import os,json,numpy as np,pandas as pd; OUT=os.environ.get('AUD','data/audit'); rng=np.random.default_rng(118); L=pd.read_pickle(f'{OUT}/ledger2.pkl'); x=L['x']; r=pd.read_pickle(f'{OUT}/match_fix.pkl'); PB=json.load(open('output/var.json'))['params']['PB']; Q={('messi','联赛'):(60,74),('messi','欧冠'):(18,23),('messi','国'):(26,33),('ronaldo','联赛'):(98,115),('ronaldo','欧冠'):(19,22),('ronaldo','国'):(23,33)}; F={k:(a-PB*b)/a for k,(a,b) in Q.items()}; print('每记罚进的点球折算',{k:round(v,3) for k,v in F.items()})
+x['pf']=[F[w,c if c in('联赛','欧冠') else '国'] for w,c in zip(x.who,x.cg)]; go=x.kind=='goal'; pen=x.pen.astype(bool); SS={w:np.sort(r[r.who==w].season.unique()) for w in('messi','ronaldo')}; IDX={w:rng.integers(0,len(SS[w]),(20000,len(SS[w]))) for w in SS}; CG=['联赛','欧冠','世界杯','洲际']; O={}
+for a in(0,.25,.33,.5):
+    for nm,cs in(('每座一样重',CG),('联赛',['联赛']),('欧冠',['欧冠']),('国家队',['世界杯','洲际']),('俱乐部',['联赛','欧冠'])):
+        c=x.g*np.where(~go,a,np.where(pen,x.pf,1-a*x.pa))*x.cg.isin(cs); t={w:c[x.who==w].groupby(x.season[x.who==w]).sum().reindex(SS[w]).fillna(0).values for w in SS}; m,n=[t[w][IDX[w]].sum(1) for w in SS]; O[f'{a}|{nm}']=[float(t['messi'].sum()),float(t['ronaldo'].sum()),float((m>n).mean())]; print('助攻份额',a,nm,np.round(O[f'{a}|{nm}'],3).tolist())
+json.dump(O,open(f'{OUT}/ledger_pens.json','w'),ensure_ascii=False)

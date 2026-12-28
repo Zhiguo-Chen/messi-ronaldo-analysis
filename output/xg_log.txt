@@ -1,0 +1,28 @@
+Lionel Messi {'n': 1399.0, 'xg': 187.989, 'g': 220.0, 'kp': 719.0, 'xa': 127.341, 'ast': 124.0, 'mins': 25089.0, 'np90': 0.674, 'xa90': 0.457, 'tot90': 1.131, 'ov': 32.011, 'z': 2.861, 'g90': 0.789, 'a90': 0.445, 'pct_np90': 99.683, 'pct_xa90': 99.819, 'pct_tot90': 99.955, 'pct_fin': 98.37, 'eb': 0.015, 'ratio': 1.17, 'rank_ov': 1}
+Cristiano Ronaldo {'n': 1415.0, 'xg': 182.097, 'g': 183.0, 'kp': 360.0, 'xa': 52.207, 'ast': 57.0, 'mins': 22544.0, 'np90': 0.727, 'xa90': 0.208, 'tot90': 0.935, 'ov': 0.903, 'z': 0.082, 'g90': 0.731, 'a90': 0.228, 'pct_np90': 99.864, 'pct_xa90': 91.81, 'pct_tot90': 99.683, 'pct_fin': 54.348, 'eb': 0.0, 'ratio': 1.005, 'rank_ov': 593}
+                      n      xg    g     ov     z
+player                                           
+Lionel Messi       1399  187.99  220  32.01  2.86
+Antoine Griezmann   836  117.87  145  27.13  3.11
+Harry Kane         1367  202.68  229  26.32  2.33
+Kevin De Bruyne     783   59.18   80  20.82  3.08
+James Rodríguez     251   29.19   49  19.81  4.48
+Manolo Gabbiadini   467   41.74   60  18.26  3.30
+Dries Mertens       643   74.95   93  18.05  2.54
+Julian Brandt       415   51.30   69  17.70  2.97
+                     np90   xa90  tot90     mins
+player                                          
+Lionel Messi        0.674  0.457  1.131  25089.0
+Neymar              0.594  0.441  1.035  17672.0
+Robert Lewandowski  0.845  0.172  1.016  29563.0
+Karim Benzema       0.698  0.288  0.986  18720.0
+Erling Haaland      0.779  0.172  0.952  13733.0
+Arjen Robben        0.511  0.435  0.946   5010.0
+Cristiano Ronaldo   0.727  0.208  0.935  22544.0
+Sergio Agüero       0.695  0.187  0.881  13784.0
+LaLiga14-17 Lionel Messi npxG 101.0 npG 124 xA 62.5 pens 24 16
+LaLiga14-17 Cristiano Ronaldo npxG 102.8 npG 109 xA 32.3 pens 33 25
+                     n   g          x
+player                               
+Lionel Messi       311  29  21.959827
+Cristiano Ronaldo  150   6   8.941717
