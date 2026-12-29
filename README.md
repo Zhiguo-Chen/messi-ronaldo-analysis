@@ -1,7 +1,8 @@
 # 梅西 vs C罗：反事实分析
 
 ## 给审查者（先读这里）
-- 完整论文：[公开汇报/研究报告.md](公开汇报/研究报告.md)；幻灯片：`公开汇报/汇报幻灯片.html`（下载后用浏览器打开）
+- 完整论文（第二版）：[公开汇报/研究报告_第二版.md](公开汇报/研究报告_第二版.md)。第一版保留在 [公开汇报/研究报告.md](公开汇报/研究报告.md)；幻灯片 `公开汇报/汇报幻灯片.html`（下载后用浏览器打开）仍是第一版的内容
+- 第二轮外部审查的复算：[补充_第二轮外审/说明.md](补充_第二轮外审/说明.md)
 - 数据出处与下载：[DATA_SOURCES.md](DATA_SOURCES.md)。仓库不含数据；下载后放在 `data/raw/`，先运行 `python3 src/00_prepare_raw.py`
 - 审查要求：[独立审查提示词.md](独立审查提示词.md)。注意：仓库里也有现行结论和此前的审查记录，做盲审的话请先别读它们
 - 依赖：Python 3，pandas、numpy、scipy、pyreadr、matplotlib
@@ -50,7 +51,7 @@
 在项目根目录依次运行。中间结果写到 `data/audit/`（可用环境变量 `AUD` 改位置）。
 
     # 数据与能力模型
-    python3 src/01_parse_history.py; python3 src/02_build_matches.py; python3 src/04_segments.py; python3 src/60_fbref.py; python3 src/61_bridge_data.py
+    python3 src/01_parse_history.py; python3 src/02_build_matches.py; python3 src/04_segments.py; python3 src/08a_prep.py; python3 src/36b_name_mismatch.py; python3 src/60_fbref.py; python3 src/61_bridge_data.py   # 36b 必须在 61 之前
     # 62–70 的命令见《研究记录.md》第六阶段
     for s in 2016 2017 2018 2019 2020 2021 2022 2023 2024 full; do python3 src/93_audit_fit.py $s; done   # 五种去重版本
     python3 src/94_overlap.py; python3 src/103_copy_test.py            # 重复计算检查
